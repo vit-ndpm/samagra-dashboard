@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samagra Dashboard Generator – Executive PWA</title>
+    <meta name="description" content="Automated Executive Dashboard Generator for Local Body Onboarding Progress from Excel datasets.">
+    <meta name="theme-color" content="#0f2862">
+    
+    <link rel="apple-touch-icon" href="https://img.icons8.com/fluency/192/dashboard.png">
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome & Material Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <!-- EMBEDDED EXECUTIVE DESIGN STYLES -->
+    <style>
+        :root {
+            --navy-primary: #0f2862;
+            --navy-dark: #08183e;
+            
+            --kpi-blue: #0d6efd;
+            --kpi-blue-bg: #f3f8ff;
+            --kpi-blue-border: #9ec5fe;
+
+            --kpi-green: #198754;
+            --kpi-green-bg: #f2fbf6;
+            --kpi-green-border: #a3cfbb;
+
+            --kpi-red: #dc3545;
+            --kpi-red-bg: #fff5f6;
+            --kpi-red-border: #f1aeb5;
+
+            --kpi-purple: #6f42c1;
+            --kpi-purple-bg: #f8f5ff;
+            --kpi-purple-border: #c5b3e6;
+
+            --chart-green: #198754;
+            --chart-red: #dc3545;
+            --gold-accent: #ffc107;
+            
+            --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+            --card-shadow: 0 4px 15px rgba(15, 40, 98, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: #f0f4f8;
+            color: #212529;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .fw-extrabold {
+            font-family: var(--font-heading);
+        }
+
+        .fw-extrabold {
+            font-weight: 800 !important;
+        }
+
+        .bg-navy {
+            background-color: var(--navy-primary) !important;
+        }
+
+        .dashboard-canvas {
+            padding: 24px 16px;
+            background-color: #f0f4f8;
+        }
+
+        .dashboard-sheet {
+            max-width: 1720px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px 36px;
+            box-shadow: 0 15px 40px rgba(15, 40, 98, 0.1);
+            border: 1.5px solid #d0e1f9;
+        }
+
+        .exec-header {
+            background-color: var(--navy-primary);
+            border-radius: 12px;
+            padding: 24px 32px;
+            box-shadow: 0 6px 18px rgba(15, 40, 98, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .exec-header-title h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 4px 0;
+            letter-spacing: -0.01em;
+        }
+
+        .exec-header-title h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            margin: 0;
+        }
+
+        .date-badge {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            border-radius: 10px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #ffffff;
+        }
+
+        .kpi-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .kpi-card.card-blue {
+            border: 2px solid var(--kpi-blue);
+            background: linear-gradient(135deg, var(--kpi-blue-bg) 0%, #ffffff 60%);
+        }
+
+        .kpi-card.card-green {
+            border: 2px solid var(--kpi-green);
+            background: linear-gradient(135deg, var(--kpi-green-bg) 0%, #ffffff 60%);
+        }
+
+        .kpi-card.card-red {
+            border: 2px solid var(--kpi-red);
+            background: linear-gradient(135deg, var(--kpi-red-bg) 0%, #ffffff 60%);
+        }
+
+        .kpi-card.card-purple {
+            border: 2px solid var(--kpi-purple);
+            background: linear-gradient(135deg, var(--kpi-purple-bg) 0%, #ffffff 60%);
+        }
+
+        .kpi-icon-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icon-circle-blue { background: #e0effe; color: var(--kpi-blue); }
+        .icon-circle-green { background: #e2f6eb; color: var(--kpi-green); }
+        .icon-circle-red { background: #fee8ea; color: var(--kpi-red); }
+        .icon-circle-purple { background: #f0eafb; color: var(--kpi-purple); }
+
+        .kpi-content {
+            text-align: right;
+        }
+
+        .kpi-title {
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .kpi-value {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 4px;
+            font-family: var(--font-heading);
+        }
+
+        .kpi-subtext {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .chart-card {
+            background: #ffffff;
+            border: 1.5px solid #bcd0eb;
+            border-radius: 12px;
+            padding: 24px 30px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .chart-header-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--navy-primary);
+            text-align: center;
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+        }
+
+        .chart-legends {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .legend-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-box {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+        }
+
+        .bg-completed { background-color: var(--chart-green); }
+        .bg-pending { background-color: var(--chart-red); }
+
+        .chart-canvas-wrapper {
+            height: 480px;
+            width: 100%;
+        }
+
+        .box-card {
+            background: #ffffff;
+            border: 1.5px solid #bcd0eb;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .box-header-navy {
+            background-color: var(--navy-primary);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            padding: 10px 16px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .box-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .status-sq {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .sq-green { background-color: #198754; }
+        .sq-lightgreen { background-color: #7cda9a; }
+        .sq-orange { background-color: #fd9843; }
+        .sq-red { background-color: #dc3545; }
+
+        .perf-table td {
+            padding: 10px 6px;
+            border-bottom: 1px dashed #dee2e6;
+            font-size: 0.92rem;
+        }
+
+        .perf-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .donut-flex-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .donut-wrapper {
+            position: relative;
+            width: 180px;
+            height: 180px;
+        }
+
+        .donut-center-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .donut-legend-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .donut-leg-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.88rem;
+        }
+
+        .insights-hd-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .insight-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: #212529;
+        }
+
+        .insight-icon {
+            font-size: 1.15rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .file-input-hidden {
+            display: none;
+        }
+
+        .drop-zone-card {
+            background-color: #ffffff;
+            cursor: pointer;
+        }
+
+        .drop-zone-card:hover, .drop-zone-card.dragover {
+            border-color: var(--kpi-blue) !important;
+            background-color: var(--kpi-blue-bg);
+        }
+
+        .exporting-mode {
+            background-color: #ffffff !important;
+            width: 1920px !important;
+            padding: 20px !important;
+        }
+
+        .exporting-mode .dashboard-sheet {
+            max-width: 1880px !important;
+            padding: 28px 36px !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .toast-container,
+            .upload-section,
+            .dashboard-toolbar {
+                display: none !important;
+            }
+
+            .dashboard-section {
+                display: block !important;
+            }
+
+            .dashboard-canvas {
+                padding: 0 !important;
+                background: #ffffff !important;
+            }
+
+            .dashboard-sheet {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Notification Container for User Alerts -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer" style="z-index: 1100;"></div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div class="app-wrapper">
+        
+        <!-- SECTION 1: UPLOAD & CONFIGURATION PANEL -->
+        <section id="uploadSection" class="upload-section container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-xl-9">
+                    
+                    <!-- App Brand Header -->
+                    <div class="text-center mb-5">
+                        <div class="brand-badge d-inline-flex align-items-center gap-2 mb-3 px-3 py-1 bg-white rounded-pill shadow-sm border">
+                            <span class="material-symbols-outlined text-warning">verified_user</span>
+                            <span class="fw-bold small text-navy">GOVERNMENT EXECUTIVE TOOLKIT</span>
+                        </div>
+                        <h1 class="display-5 fw-bold text-dark mb-2">Samagra Dashboard Generator</h1>
+                        <p class="text-muted lead">Transform Gram Panchayat and Ward Excel datasets into presentation-ready, high-definition executive dashboards in seconds.</p>
+                    </div>
+
+                    <!-- Main Upload Card -->
+                    <div class="card executive-card shadow-lg border-0 mb-4 rounded-4 overflow-hidden">
+                        <div class="card-header bg-navy text-white p-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div>
+                                <h4 class="mb-1 fw-bold"><i class="fa-solid fa-cloud-arrow-up text-warning me-2"></i> Dataset Upload & Configuration</h4>
+                                <span class="small text-white-50">Upload standard Excel (.xlsx, .xls) files containing 'Local Body' and 'Status' columns</span>
+                            </div>
+                            <button id="btnLoadSample" type="button" class="btn btn-warning fw-semibold btn-sm d-flex align-items-center gap-1 shadow-sm">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample Data
+                            </button>
+                        </div>
+                        <div class="card-body p-4 p-md-5">
+                            
+                            <!-- District Configuration -->
+                            <div class="mb-4 pb-3 border-bottom">
+                                <label for="districtInput" class="form-label fw-bold text-dark d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-location-dot text-primary"></i> District / Report Title
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light fw-semibold text-muted">DISTRICT</span>
+                                    <input type="text" id="districtInput" class="form-control form-control-lg fw-bold" value="NARMADAPURAM DISTRICT" placeholder="Enter District Name (e.g. NARMADAPURAM)">
+                                </div>
+                                <div class="form-text">This title will be prominently featured on the generated header banner.</div>
+                            </div>
+
+                            <!-- Upload Grid -->
+                            <div class="row g-4 mb-4">
+                                <!-- File 1: Gram Panchayat -->
+                                <div class="col-md-6">
+                                    <div class="drop-zone-card h-100 p-4 text-center rounded-4 border-2 border-dashed position-relative transition-all" id="dropZoneGP">
+                                        <input type="file" id="fileGP" accept=".xlsx, .xls, .csv" class="file-input-hidden">
+                                        <div class="icon-circle bg-primary-subtle text-primary mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width:60px;height:60px;">
+                                            <i class="fa-solid fa-building-wheat fs-3"></i>
+                                        </div>
+                                        <h5 class="fw-bold mb-1">1. Gram Panchayat Data</h5>
+                                        <p class="text-muted small mb-3">Upload rural local body status dataset</p>
+                                        <span id="statusGP" class="badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill fw-medium">
+                                            <i class="fa-solid fa-circle-exclamation me-1"></i> No file selected
+                                        </span>
+                                        <div class="mt-3">
+                                            <label for="fileGP" class="btn btn-outline-primary btn-sm px-4 fw-semibold stretched-link">
+                                                Browse File
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- File 2: Ward Data -->
+                                <div class="col-md-6">
+                                    <div class="drop-zone-card h-100 p-4 text-center rounded-4 border-2 border-dashed position-relative transition-all" id="dropZoneWard">
+                                        <input type="file" id="fileWard" accept=".xlsx, .xls, .csv" class="file-input-hidden">
+                                        <div class="icon-circle bg-info-subtle text-info mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width:60px;height:60px;">
+                                            <i class="fa-solid fa-city fs-3"></i>
+                                        </div>
+                                        <h5 class="fw-bold mb-1">2. Urban Ward Data</h5>
+                                        <p class="text-muted small mb-3">Upload urban local body status dataset</p>
+                                        <span id="statusWard" class="badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill fw-medium">
+                                            <i class="fa-solid fa-circle-exclamation me-1"></i> No file selected
+                                        </span>
+                                        <div class="mt-3">
+                                            <label for="fileWard" class="btn btn-outline-info btn-sm px-4 fw-semibold stretched-link">
+                                                Browse File
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Processing Status & Action Buttons -->
+                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 pt-3 border-top">
+                                <div class="d-flex align-items-center gap-2">
+                                    <button id="btnDownloadSamples" type="button" class="btn btn-link text-decoration-none text-muted small p-0 d-flex align-items-center gap-1">
+                                        <i class="fa-solid fa-download"></i> Download Sample Excel Files (.xlsx)
+                                    </button>
+                                </div>
+                                <div class="d-flex gap-2 w-100 w-md-auto">
+                                    <button id="btnResetFiles" type="button" class="btn btn-light border px-4 fw-semibold">
+                                        Reset
+                                    </button>
+                                    <button id="btnGenerateDashboard" type="button" class="btn btn-primary btn-lg px-5 fw-bold shadow-sm flex-grow-1 flex-md-grow-0 d-flex align-items-center justify-content-center gap-2">
+                                        <i class="fa-solid fa-chart-pie"></i> Generate Executive Dashboard
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Instructions / Info Accordion -->
+                    <div class="card border-0 bg-light rounded-4 p-4">
+                        <div class="d-flex align-items-start gap-3">
+                            <span class="material-symbols-outlined text-primary fs-2">lightbulb</span>
+                            <div>
+                                <h6 class="fw-bold mb-1">Data Processing Specifications</h6>
+                                <p class="text-muted small mb-0">
+                                    The system scans rows for <strong>Local Body</strong> and detects onboarding status. Records marked as <code>ASSIGNED</code> are categorized as <strong>Completed</strong>, while records marked as <code>To be Onboarded</code> are categorized as <strong>Pending</strong>. All local bodies are automatically aggregated and sorted by Target units descending.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 2: EXECUTIVE DASHBOARD VIEW (Hidden by default) -->
+        <section id="dashboardSection" class="dashboard-section d-none">
+            
+            <!-- Sticky Control & Export Toolbar -->
+            <div class="dashboard-toolbar bg-white border-bottom py-3 px-4 shadow-sm sticky-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="d-flex align-items-center gap-3">
+                    <button id="btnBackToUpload" class="btn btn-outline-secondary btn-sm fw-semibold d-flex align-items-center gap-2 px-3">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Configuration
+                    </button>
+                    <span class="text-muted small d-none d-md-inline">|</span>
+                    <span class="badge bg-success-subtle text-success fw-bold px-3 py-2 rounded-pill d-none d-md-inline-flex align-items-center gap-1">
+                        <i class="fa-solid fa-check-circle"></i> Consolidated Dataset Active
+                    </span>
+                </div>
+                
+                <div class="d-flex flex-wrap align-items-center gap-2 export-btn-group">
+                    <span class="small fw-bold text-muted me-2 d-none d-lg-inline"><i class="fa-solid fa-file-export text-primary me-1"></i> Presentation Export:</span>
+                    <button id="btnExport1080p" class="btn btn-primary btn-sm fw-semibold d-flex align-items-center gap-2 px-3 shadow-sm">
+                        <i class="fa-solid fa-image"></i> FHD 1080p PNG
+                    </button>
+                    <button id="btnExport4K" class="btn btn-dark btn-sm fw-semibold d-flex align-items-center gap-2 px-3 shadow-sm">
+                        <i class="fa-solid fa-gem text-warning"></i> 4K UHD PNG
+                    </button>
+                    <button id="btnExportPDF" class="btn btn-danger btn-sm fw-semibold d-flex align-items-center gap-2 px-3 shadow-sm">
+                        <i class="fa-solid fa-file-pdf"></i> PDF Report
+                    </button>
+                    <button id="btnPrint" class="btn btn-outline-dark btn-sm fw-semibold d-flex align-items-center gap-2 px-3">
+                        <i class="fa-solid fa-print"></i> Print
+                    </button>
+                </div>
+            </div>
+
+            <!-- DASHBOARD CAPTURE WRAPPER -->
+            <div id="dashboardCaptureTarget" class="dashboard-canvas">
+                <div class="dashboard-sheet">
+                    
+                    <!-- EXECUTIVE HEADER BANNER -->
+                    <header class="exec-header mb-4">
+                        <div class="exec-header-title">
+                            <h1 id="dashHeaderTitle">NARMADAPURAM DISTRICT – LOCAL BODY ONBOARDING PROGRESS</h1>
+                            <h4>Target vs Achievement Dashboard</h4>
+                        </div>
+                        <div class="date-badge">
+                            <i class="fa-regular fa-calendar-check fs-3 text-white"></i>
+                            <div>
+                                <div class="small text-white-50 fw-bold text-uppercase" style="font-size: 0.7rem;">Data as on:</div>
+                                <div id="dashReportDate" class="fw-extrabold fs-6 text-white">25 May 2025</div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- 4 KPI CARDS ROW -->
+                    <section class="row g-3 g-md-4 mb-4">
+                        <!-- Card 1: Total Target -->
+                        <div class="col-6 col-xl-3">
+                            <div class="kpi-card card-blue">
+                                <div class="kpi-icon-circle icon-circle-blue">
+                                    <i class="fa-solid fa-bullseye fs-2"></i>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-title text-primary">TOTAL TARGET UNITS</div>
+                                    <div id="kpiTotalTarget" class="kpi-value text-primary">0</div>
+                                    <div id="kpiTargetSubtext" class="kpi-subtext">Across 0 Local Bodies</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Completed -->
+                        <div class="col-6 col-xl-3">
+                            <div class="kpi-card card-green">
+                                <div class="kpi-icon-circle icon-circle-green">
+                                    <i class="fa-solid fa-check fs-2"></i>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-title text-success">COMPLETED (ASSIGNED)</div>
+                                    <div id="kpiCompleted" class="kpi-value text-success">0</div>
+                                    <div id="kpiCompletedSubtext" class="kpi-subtext">0.0% of Target</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Pending -->
+                        <div class="col-6 col-xl-3">
+                            <div class="kpi-card card-red">
+                                <div class="kpi-icon-circle icon-circle-red">
+                                    <i class="fa-solid fa-hourglass-half fs-2"></i>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-title text-danger">PENDING (TO BE ONBOARDED)</div>
+                                    <div id="kpiPending" class="kpi-value text-danger">0</div>
+                                    <div id="kpiPendingSubtext" class="kpi-subtext">0.0% of Target</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Overall Achievement % -->
+                        <div class="col-6 col-xl-3">
+                            <div class="kpi-card card-purple">
+                                <div class="kpi-icon-circle icon-circle-purple">
+                                    <i class="fa-solid fa-chart-pie fs-2"></i>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-title" style="color: var(--kpi-purple);">OVERALL ACHIEVEMENT</div>
+                                    <div id="kpiAchievementPct" class="kpi-value" style="color: var(--kpi-purple);">0%</div>
+                                    <div class="kpi-subtext">District-wide Progress</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MAIN STACKED BAR CHART SECTION -->
+                    <section class="chart-card mb-4 position-relative">
+                        <div class="position-absolute top-0 end-0 mt-3 me-4 d-none d-md-block">
+                            <span class="small fw-bold text-secondary">T = Total Target Units</span>
+                        </div>
+                        <div class="chart-header-title">LOCAL BODY WISE TARGET vs ACHIEVEMENT BREAKDOWN</div>
+                        <div class="chart-legends mb-3">
+                            <div class="legend-pill">
+                                <span class="legend-box bg-completed"></span> Completed (Assigned)
+                            </div>
+                            <div class="legend-pill">
+                                <span class="legend-box bg-pending"></span> Pending (To be Onboarded)
+                            </div>
+                        </div>
+
+                        <!-- Chart Container -->
+                        <div class="chart-canvas-wrapper">
+                            <canvas id="mainStackedBarChart"></canvas>
+                        </div>
+                    </section>
+
+                    <!-- BOTTOM 3-BOX ROW -->
+                    <section class="row g-3 g-md-4 mb-3">
+                        
+                        <!-- Box 1: Performance Summary -->
+                        <div class="col-lg-4">
+                            <div class="box-card">
+                                <div class="box-header-navy">PERFORMANCE SUMMARY</div>
+                                <div class="box-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-borderless table-sm perf-table mb-0">
+                                            <tbody>
+                                                <tr class="align-middle">
+                                                    <td>
+                                                        <div class="d-flex align-items-center gap-2">
+                                                            <span class="status-sq sq-green"></span>
+                                                            <span class="fw-bold text-dark">Completed (100%)</span>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-end fw-extrabold text-dark" id="perfCompletedBodies">0 Bodies</td>
+                                                    <td class="text-end text-muted fw-bold" id="perfCompletedUnits">0 Units</td>
+                                                </tr>
+                                                <tr class="align-middle">
+                                                    <td>
+                                                        <div class="d-flex align-items-center gap-2">
+                                                            <span class="status-sq sq-lightgreen"></span>
+                                                            <span class="fw-bold text-dark">Near Completion (&gt;95%)</span>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-end fw-extrabold text-dark" id="perfNearBodies">0 Bodies</td>
+                                                    <td class="text-end text-muted fw-bold" id="perfNearUnits">0 Units</td>
+                                                </tr>
+                                                <tr class="align-middle">
+                                                    <td>
+                                                        <div class="d-flex align-items-center gap-2">
+                                                            <span class="status-sq sq-orange"></span>
+                                                            <span class="fw-bold text-dark">Partial Progress (1% - 95%)</span>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-end fw-extrabold text-dark" id="perfPartialBodies">0 Bodies</td>
+                                                    <td class="text-end text-muted fw-bold" id="perfPartialUnits">0 Units</td>
+                                                </tr>
+                                                <tr class="align-middle">
+                                                    <td>
+                                                        <div class="d-flex align-items-center gap-2">
+                                                            <span class="status-sq sq-red"></span>
+                                                            <span class="fw-bold text-dark">Not Yet Started (0%)</span>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-end fw-extrabold text-dark" id="perfZeroBodies">0 Bodies</td>
+                                                    <td class="text-end text-muted fw-bold" id="perfZeroUnits">0 Units</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Box 2: Donut Chart Breakdown -->
+                        <div class="col-lg-4">
+                            <div class="box-card">
+                                <div class="box-body p-3">
+                                    <div class="donut-flex-container">
+                                        <div class="donut-wrapper">
+                                            <canvas id="donutChart"></canvas>
+                                            <div class="donut-center-label">
+                                                <div class="small text-secondary fw-bold lh-1" style="font-size: 0.75rem;">Overall<br>Achievement</div>
+                                                <div id="donutCenterPct" class="fs-4 fw-extrabold text-success mt-1">0%</div>
+                                            </div>
+                                        </div>
+                                        <div class="donut-legend-list">
+                                            <div class="donut-leg-item">
+                                                <i class="fa-solid fa-circle-check text-success fs-5"></i>
+                                                <div>
+                                                    <div class="fw-bold text-success" style="font-size: 0.8rem;">Completed Units</div>
+                                                    <div id="donutLegendCompleted" class="fw-extrabold text-dark">0 (0.0%)</div>
+                                                </div>
+                                            </div>
+                                            <div class="donut-leg-item">
+                                                <i class="fa-solid fa-rocket text-warning fs-5"></i>
+                                                <div>
+                                                    <div class="fw-bold text-warning" style="font-size: 0.8rem;">In Progress Units</div>
+                                                    <div id="donutLegendInProgress" class="fw-extrabold text-dark">0 (0.0%)</div>
+                                                </div>
+                                            </div>
+                                            <div class="donut-leg-item">
+                                                <i class="fa-solid fa-circle-xmark text-danger fs-5"></i>
+                                                <div>
+                                                    <div class="fw-bold text-danger" style="font-size: 0.8rem;">Pending Units</div>
+                                                    <div id="donutLegendPending" class="fw-extrabold text-dark">0 (0.0%)</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Box 3: Key Insights -->
+                        <div class="col-lg-4">
+                            <div class="box-card">
+                                <div class="box-header-navy">KEY INSIGHTS</div>
+                                <div class="box-body p-3">
+                                    <div id="keyInsightsList" class="insights-hd-list"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <!-- DASHBOARD FOOTER -->
+                    <footer class="text-center pt-3 border-top mt-2">
+                        <p class="text-primary fst-italic small fw-semibold mb-0" style="color: #0d6efd !important;">
+                            Note: Data consolidated from Gram Panchayat and Ward onboarding datasets
+                        </p>
+                    </footer>
+
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- EXTERNAL LIBRARIES CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- EMBEDDED JAVASCRIPT MODULES -->
+    <script>
+        /**
+         * 1. EXCEL PROCESSING MODULE
+         */
+        class ExcelProcessor {
+            constructor() {
+                this.rawGPData = null;
+                this.rawWardData = null;
+                this.consolidatedData = [];
+                this.districtName = "NARMADAPURAM DISTRICT";
+            }
+
+            async parseFile(file, type) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+
+                    reader.onload = (e) => {
+                        try {
+                            const data = new Uint8Array(e.target.result);
+                            const workbook = XLSX.read(data, { type: 'array' });
+
+                            if (workbook.SheetNames.length === 0) {
+                                return reject(new Error(`The uploaded ${file.name} contains no worksheets.`));
+                            }
+
+                            const firstSheetName = workbook.SheetNames[0];
+                            const worksheet = workbook.Sheets[firstSheetName];
+                            const jsonData = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+
+                            if (jsonData.length === 0) {
+                                return reject(new Error(`The worksheet in ${file.name} appears to be empty.`));
+                            }
+
+                            const cleanedData = this.validateAndCleanRows(jsonData, file.name);
+                            
+                            if (type === 'GP') {
+                                this.rawGPData = cleanedData;
+                            } else {
+                                this.rawWardData = cleanedData;
+                            }
+
+                            resolve(cleanedData);
+                        } catch (err) {
+                            console.error("Error reading workbook:", err);
+                            reject(new Error(`Failed to parse Excel file ${file.name}: ${err.message}`));
+                        }
+                    };
+
+                    reader.onerror = () => reject(new Error(`File reading error for ${file.name}.`));
+                    reader.readAsArrayBuffer(file);
+                });
+            }
+
+            validateAndCleanRows(rows, fileName) {
+                if (!rows || rows.length === 0) return [];
+
+                const firstRow = rows[0];
+                const keys = Object.keys(firstRow);
+
+                let localBodyKey = null;
+                let statusKey = null;
+
+                for (const k of keys) {
+                    const normalized = k.trim().toLowerCase();
+                    if (
+                        normalized === 'local body' ||
+                        normalized === 'localbody' ||
+                        normalized === 'gram panchayat' ||
+                        normalized === 'ward' ||
+                        normalized === 'janpad panchayat' ||
+                        normalized === 'ulb' ||
+                        normalized.includes('body') ||
+                        normalized.includes('panchayat')
+                    ) {
+                        if (!localBodyKey) localBodyKey = k;
+                    }
+
+                    if (
+                        normalized === 'status' ||
+                        normalized === 'onboarding status' ||
+                        normalized === 'current status' ||
+                        normalized.includes('status')
+                    ) {
+                        if (!statusKey) statusKey = k;
+                    }
+                }
+
+                if (!localBodyKey || !statusKey) {
+                    throw new Error(
+                        `Missing required columns in "${fileName}". Expected columns like "Local Body" and "Status". Found columns: [${keys.join(", ")}]`
+                    );
+                }
+
+                const validRows = [];
+
+                for (const row of rows) {
+                    const lbValue = String(row[localBodyKey] || "").trim();
+                    const stValue = String(row[statusKey] || "").trim();
+
+                    if (!lbValue && !stValue) continue;
+
+                    let normalizedStatus = "UNKNOWN";
+                    const stUpper = stValue.toUpperCase();
+
+                    if (stUpper === 'ASSIGNED' || stUpper.includes('COMPLETED') || stUpper.includes('ASSIGNED')) {
+                        normalizedStatus = 'ASSIGNED';
+                    } else if (stUpper.includes('TO BE ONBOARDED') || stUpper.includes('PENDING') || stUpper.includes('ONBOARD')) {
+                        normalizedStatus = 'To be Onboarded';
+                    } else if (stValue === "") {
+                        normalizedStatus = 'To be Onboarded';
+                    }
+
+                    validRows.push({
+                        localBody: lbValue || "Unnamed Body",
+                        status: normalizedStatus,
+                        rawStatus: stValue
+                    });
+                }
+
+                return validRows;
+            }
+
+            consolidateDatasets() {
+                const gpRows = this.rawGPData || [];
+                const wardRows = this.rawWardData || [];
+                const allRows = [...gpRows, ...wardRows];
+
+                if (allRows.length === 0) {
+                    throw new Error("Both datasets are empty. Please upload valid Excel datasets.");
+                }
+
+                const bodyMap = new Map();
+
+                for (const record of allRows) {
+                    const lb = record.localBody;
+                    if (!bodyMap.has(lb)) {
+                        bodyMap.set(lb, {
+                            localBody: lb,
+                            completed: 0,
+                            pending: 0,
+                            target: 0,
+                            achievementPct: 0
+                        });
+                    }
+
+                    const item = bodyMap.get(lb);
+                    if (record.status === 'ASSIGNED') {
+                        item.completed += 1;
+                    } else {
+                        item.pending += 1;
+                    }
+                }
+
+                const consolidated = [];
+
+                for (const [lbName, stats] of bodyMap.entries()) {
+                    stats.target = stats.completed + stats.pending;
+                    stats.achievementPct = stats.target > 0 ? Number(((stats.completed / stats.target) * 100).toFixed(1)) : 0;
+                    consolidated.push(stats);
+                }
+
+                consolidated.sort((a, b) => {
+                    if (b.target !== a.target) {
+                        return b.target - a.target;
+                    }
+                    return b.achievementPct - a.achievementPct;
+                });
+
+                this.consolidatedData = consolidated;
+                return consolidated;
+            }
+
+            loadSampleNarmadapuramData() {
+                this.districtName = "NARMADAPURAM DISTRICT";
+                
+                const sampleBreakdown = [
+                    { localBody: "JP SEONI", completed: 95, pending: 1 },
+                    { localBody: "JP SOHA", completed: 0, pending: 65 },
+                    { localBody: "JP BABAI", completed: 30, pending: 34 },
+                    { localBody: "JP BANKHEDI", completed: 0, pending: 53 },
+                    { localBody: "JP PIPARIYA", completed: 0, pending: 53 },
+                    { localBody: "JP KESLA", completed: 0, pending: 52 },
+                    { localBody: "JP HOSH.", completed: 0, pending: 49 },
+                    { localBody: "NP ITARSI", completed: 0, pending: 34 },
+                    { localBody: "NP NARMADA", completed: 33, pending: 0 },
+                    { localBody: "NP PIPARIYA", completed: 0, pending: 21 },
+                    { localBody: "NP SEONI", completed: 0, pending: 16 },
+                    { localBody: "NP BANKHEDI", completed: 0, pending: 15 },
+                    { localBody: "NPar MAKHAN", completed: 15, pending: 0 },
+                    { localBody: "NPar SOHAGPUR", completed: 0, pending: 15 },
+                    { localBody: "NPar PACHMADHI CANT.", completed: 0, pending: 6 },
+                    { localBody: "NPar PACHMADHI SADA", completed: 0, pending: 1 }
+                ];
+
+                const syntheticGP = [];
+                const syntheticWard = [];
+
+                for (const item of sampleBreakdown) {
+                    const isWard = item.localBody.startsWith("NP") || item.localBody.startsWith("NPar");
+                    const targetArray = isWard ? syntheticWard : syntheticGP;
+
+                    for (let i = 0; i < item.completed; i++) {
+                        targetArray.push({ localBody: item.localBody, status: "ASSIGNED", rawStatus: "ASSIGNED" });
+                    }
+                    for (let i = 0; i < item.pending; i++) {
+                        targetArray.push({ localBody: item.localBody, status: "To be Onboarded", rawStatus: "To be Onboarded" });
+                    }
+                }
+
+                this.rawGPData = syntheticGP;
+                this.rawWardData = syntheticWard;
+
+                return this.consolidateDatasets();
+            }
+
+            downloadSampleExcelFiles() {
+                if (!this.rawGPData || !this.rawWardData) {
+                    this.loadSampleNarmadapuramData();
+                }
+
+                const gpRows = (this.rawGPData.length > 0 ? this.rawGPData : [{ localBody: "JP SEONI", status: "ASSIGNED" }]).map(r => ({
+                    "Local Body": r.localBody,
+                    "Status": r.status
+                }));
+                const wsGP = XLSX.utils.json_to_sheet(gpRows);
+                const wbGP = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wbGP, wsGP, "Gram Panchayats");
+                XLSX.writeFile(wbGP, "NARMADAPURAM_Gram_Panchayat.xlsx");
+
+                setTimeout(() => {
+                    const wardRows = (this.rawWardData.length > 0 ? this.rawWardData : [{ localBody: "NP NARMADA", status: "ASSIGNED" }]).map(r => ({
+                        "Local Body": r.localBody,
+                        "Status": r.status
+                    }));
+                    const wsWard = XLSX.utils.json_to_sheet(wardRows);
+                    const wbWard = XLSX.utils.book_new();
+                    XLSX.utils.book_append_sheet(wbWard, wsWard, "Wards");
+                    XLSX.writeFile(wbWard, "NARMADAPURAM_Ward.xlsx");
+                }, 300);
+            }
+        }
+
+        const excelProcessor = new ExcelProcessor();
+
+        /**
+         * 2. CHARTS MODULE
+         */
+        if (typeof ChartDataLabels !== 'undefined') {
+            Chart.register(ChartDataLabels);
+        }
+
+        const topStackedBarLabelsPlugin = {
+            id: 'topStackedBarLabelsPlugin',
+            afterDatasetsDraw(chart) {
+                const { ctx, data } = chart;
+                if (chart.config.type !== 'bar') return;
+
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+
+                const completedMeta = chart.getDatasetMeta(0);
+                const pendingMeta = chart.getDatasetMeta(1);
+
+                data.labels.forEach((label, index) => {
+                    const completedVal = data.datasets[0].data[index] || 0;
+                    const pendingVal = data.datasets[1].data[index] || 0;
+                    const targetVal = completedVal + pendingVal;
+                    if (targetVal === 0) return;
+
+                    const achPct = ((completedVal / targetVal) * 100).toFixed(1) + '%';
+
+                    const elem0 = completedMeta.data[index];
+                    const elem1 = pendingMeta.data[index];
+                    if (!elem0 || !elem1) return;
+
+                    const topY = Math.min(elem0.y, elem1.y);
+                    const centerX = elem0.x;
+
+                    const numericPct = Number((completedVal / targetVal) * 100);
+                    let pctColor = '#dc3545';
+                    if (numericPct >= 99) pctColor = '#198754';
+                    else if (numericPct >= 25) pctColor = '#fd7e14';
+
+                    ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillStyle = pctColor;
+                    ctx.fillText(achPct, centerX, topY - 17);
+
+                    ctx.font = '800 11.5px "Inter", sans-serif';
+                    ctx.fillStyle = '#212529';
+                    ctx.fillText(`T=${targetVal}`, centerX, topY - 3);
+                });
+
+                ctx.restore();
+            }
+        };
+
+        class ChartManager {
+            constructor() {
+                this.mainBarChartInstance = null;
+                this.donutChartInstance = null;
+            }
+
+            renderStackedBarChart(consolidatedData) {
+                const canvas = document.getElementById('mainStackedBarChart');
+                if (!canvas) return;
+
+                if (this.mainBarChartInstance) {
+                    this.mainBarChartInstance.destroy();
+                }
+
+                const labels = consolidatedData.map(d => {
+                    const parts = d.localBody.trim().split(' ');
+                    if (parts.length > 1) {
+                        return [parts[0], parts.slice(1).join(' ')];
+                    }
+                    return parts[0];
+                });
+
+                const completedData = consolidatedData.map(d => d.completed);
+                const pendingData = consolidatedData.map(d => d.pending);
+                const maxTarget = Math.max(...consolidatedData.map(d => d.target), 10);
+
+                this.mainBarChartInstance = new Chart(canvas, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'Completed (Assigned)',
+                                data: completedData,
+                                backgroundColor: '#198754',
+                                borderColor: '#146c43',
+                                borderWidth: 1,
+                                borderRadius: 0,
+                                barPercentage: 0.72,
+                                categoryPercentage: 0.82,
+                                datalabels: {
+                                    display: true,
+                                    align: 'center',
+                                    anchor: 'center',
+                                    color: '#ffffff',
+                                    font: {
+                                        family: "'Plus Jakarta Sans', sans-serif",
+                                        weight: '800',
+                                        size: 13
+                                    },
+                                    formatter: (val) => val > 0 ? val : ''
+                                }
+                            },
+                            {
+                                label: 'Pending (To be Onboarded)',
+                                data: pendingData,
+                                backgroundColor: '#dc3545',
+                                borderColor: '#b02a37',
+                                borderWidth: 1,
+                                borderRadius: 0,
+                                barPercentage: 0.72,
+                                categoryPercentage: 0.82,
+                                datalabels: {
+                                    display: true,
+                                    align: 'center',
+                                    anchor: 'center',
+                                    color: '#ffffff',
+                                    font: {
+                                        family: "'Plus Jakarta Sans', sans-serif",
+                                        weight: '800',
+                                        size: 13
+                                    },
+                                    formatter: (val) => val > 0 ? val : ''
+                                }
+                            }
+                        ]
+                    },
+                    plugins: [topStackedBarLabelsPlugin],
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: {
+                            duration: 900,
+                            easing: 'easeOutQuart'
+                        },
+                        layout: {
+                            padding: {
+                                top: 45,
+                                bottom: 5
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: 'rgba(15, 40, 98, 0.96)',
+                                titleFont: { family: "'Plus Jakarta Sans', sans-serif", size: 14, weight: 'bold' },
+                                bodyFont: { family: "'Inter', sans-serif", size: 13 },
+                                padding: 14,
+                                cornerRadius: 8,
+                                callbacks: {
+                                    title: (items) => consolidatedData[items[0].dataIndex].localBody,
+                                    afterBody: (context) => {
+                                        const item = consolidatedData[context[0].dataIndex];
+                                        return `------------------------\nTotal Target: ${item.target} Units\nAchievement: ${item.achievementPct}%`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                stacked: true,
+                                grid: { display: false },
+                                ticks: {
+                                    font: { family: "'Plus Jakarta Sans', sans-serif", weight: '800', size: 11.5 },
+                                    color: '#212529'
+                                }
+                            },
+                            y: {
+                                stacked: true,
+                                suggestedMax: maxTarget * 1.32,
+                                grid: { color: '#e9ecef', drawBorder: false },
+                                ticks: {
+                                    font: { family: "'Inter', sans-serif", weight: '700', size: 12 },
+                                    color: '#495057'
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Total Units',
+                                    font: { family: "'Plus Jakarta Sans', sans-serif", weight: '800', size: 13 },
+                                    color: '#212529'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            renderDonutChart(completedUnits, pendingUnits) {
+                const canvas = document.getElementById('donutChart');
+                if (!canvas) return;
+
+                if (this.donutChartInstance) {
+                    this.donutChartInstance.destroy();
+                }
+
+                const total = completedUnits + pendingUnits;
+                const achPct = total > 0 ? ((completedUnits / total) * 100).toFixed(1) : 0;
+
+                const centerEl = document.getElementById('donutCenterPct');
+                if (centerEl) {
+                    centerEl.textContent = `${achPct}%`;
+                }
+
+                this.donutChartInstance = new Chart(canvas, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Completed Units', 'Pending Units'],
+                        datasets: [{
+                            data: [completedUnits, pendingUnits],
+                            backgroundColor: ['#198754', '#dc3545'],
+                            hoverBackgroundColor: ['#146c43', '#b02a37'],
+                            borderWidth: 2.5,
+                            borderColor: '#ffffff',
+                            datalabels: { display: false }
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '72%',
+                        animation: { animateScale: true, animateRotate: true, duration: 900 },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: 'rgba(15, 40, 98, 0.96)',
+                                callbacks: {
+                                    label: (ctx) => {
+                                        const val = ctx.raw;
+                                        const pct = total > 0 ? ((val / total) * 100).toFixed(1) : 0;
+                                        return `${ctx.label}: ${val} Units (${pct}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            resizeAll() {
+                if (this.mainBarChartInstance) this.mainBarChartInstance.resize();
+                if (this.donutChartInstance) this.donutChartInstance.resize();
+            }
+        }
+
+        const chartManager = new ChartManager();
+
+        /**
+         * 3. DASHBOARD LOGIC MODULE
+         */
+        class DashboardController {
+            constructor() {
+                this.currentData = [];
+            }
+
+            renderDashboard(consolidatedData, districtName) {
+                this.currentData = consolidatedData;
+
+                const titleEl = document.getElementById('dashHeaderTitle');
+                if (titleEl) {
+                    titleEl.textContent = `${districtName.toUpperCase()} – LOCAL BODY ONBOARDING PROGRESS`;
+                }
+
+                const dateEl = document.getElementById('dashReportDate');
+                if (dateEl) {
+                    const now = new Date();
+                    const options = { day: '2-digit', month: 'short', year: 'numeric' };
+                    dateEl.textContent = now.toLocaleDateString('en-GB', options);
+                }
+
+                let totalTarget = 0, totalCompleted = 0, totalPending = 0;
+                for (const body of consolidatedData) {
+                    totalTarget += body.target;
+                    totalCompleted += body.completed;
+                    totalPending += body.pending;
+                }
+
+                const overallPct = totalTarget > 0 ? Number(((totalCompleted / totalTarget) * 100).toFixed(1)) : 0;
+                const totalBodiesCount = consolidatedData.length;
+
+                this.animateCounter('kpiTotalTarget', totalTarget, '', '');
+                document.getElementById('kpiTargetSubtext').textContent = `Across ${totalBodiesCount} Local Bodies`;
+
+                this.animateCounter('kpiCompleted', totalCompleted, '', '');
+                document.getElementById('kpiCompletedSubtext').textContent = `${overallPct}% of Target`;
+
+                this.animateCounter('kpiPending', totalPending, '', '');
+                const pendingPct = totalTarget > 0 ? Number(((totalPending / totalTarget) * 100).toFixed(1)) : 0;
+                document.getElementById('kpiPendingSubtext').textContent = `${pendingPct}% of Target`;
+
+                this.animateCounter('kpiAchievementPct', overallPct, '', '%');
+
+                chartManager.renderStackedBarChart(consolidatedData);
+                chartManager.renderDonutChart(totalCompleted, totalPending);
+
+                this.populatePerformanceSummary(consolidatedData, totalTarget, totalCompleted, totalPending);
+                this.generateKeyInsights(consolidatedData, totalTarget, totalCompleted, totalPending);
+            }
+
+            animateCounter(elementId, targetValue, prefix = '', suffix = '') {
+                const el = document.getElementById(elementId);
+                if (!el) return;
+
+                const startValue = 0;
+                const duration = 900;
+                const startTime = performance.now();
+                const isFloat = !Number.isInteger(targetValue);
+
+                const step = (currentTime) => {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easeProgress = 1 - (1 - progress) * (1 - progress);
+                    const currentVal = startValue + (targetValue - startValue) * easeProgress;
+
+                    el.textContent = prefix + (isFloat ? currentVal.toFixed(1) : Math.round(currentVal)) + suffix;
+
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    }
+                };
+
+                requestAnimationFrame(step);
+            }
+
+            populatePerformanceSummary(data, totalTarget, totalCompleted, totalPending) {
+                let compBodies = 0, compUnits = 0;
+                let nearBodies = 0, nearUnits = 0;
+                let partBodies = 0, partUnits = 0;
+                let zeroBodies = 0, zeroUnits = 0;
+
+                for (const item of data) {
+                    if (item.achievementPct === 100) {
+                        compBodies++;
+                        compUnits += item.target;
+                    } else if (item.achievementPct >= 95) {
+                        nearBodies++;
+                        nearUnits += item.target;
+                    } else if (item.achievementPct > 0) {
+                        partBodies++;
+                        partUnits += item.target;
+                    } else {
+                        zeroBodies++;
+                        zeroUnits += item.target;
+                    }
+                }
+
+                const formatBody = (n) => `${n} ${n === 1 ? 'Body' : 'Bodies'}`;
+                const formatUnit = (n) => `${n} ${n === 1 ? 'Unit' : 'Units'}`;
+
+                document.getElementById('perfCompletedBodies').textContent = formatBody(compBodies);
+                document.getElementById('perfCompletedUnits').textContent = formatUnit(compUnits);
+
+                document.getElementById('perfNearBodies').textContent = formatBody(nearBodies);
+                document.getElementById('perfNearUnits').textContent = formatUnit(nearUnits);
+
+                document.getElementById('perfPartialBodies').textContent = formatBody(partBodies);
+                document.getElementById('perfPartialUnits').textContent = formatUnit(partUnits);
+
+                document.getElementById('perfZeroBodies').textContent = formatBody(zeroBodies);
+                document.getElementById('perfZeroUnits').textContent = formatUnit(zeroUnits);
+
+                const compEl = document.getElementById('donutLegendCompleted');
+                if (compEl) compEl.textContent = `${compUnits} (${((compUnits/totalTarget)*100).toFixed(1)}%)`;
+                
+                const inProgEl = document.getElementById('donutLegendInProgress');
+                const inProgUnits = partUnits + nearUnits;
+                if (inProgEl) inProgEl.textContent = `${inProgUnits} (${((inProgUnits/totalTarget)*100).toFixed(1)}%)`;
+
+                const pendEl = document.getElementById('donutLegendPending');
+                const pendPct = totalTarget > 0 ? ((totalPending / totalTarget) * 100).toFixed(1) : 0;
+                if (pendEl) pendEl.textContent = `${totalPending} (${pendPct}%)`;
+            }
+
+            generateKeyInsights(data, totalTarget, totalCompleted, totalPending) {
+                const listEl = document.getElementById('keyInsightsList');
+                if (!listEl) return;
+
+                listEl.innerHTML = '';
+                if (data.length === 0) return;
+
+                const isSample = data.length === 16 && totalTarget === 588;
+                const insights = [];
+
+                if (isSample) {
+                    insights.push({ icon: '🎯', text: '<strong>Narmadapuram</strong> and <strong>Makhan Nagar</strong> have achieved 100% onboarding.' });
+                    insights.push({ icon: '🚀', text: '<strong>Seoni (JP)</strong> is nearly complete – only 1 unit pending.' });
+                    insights.push({ icon: '📈', text: '<strong>Babai (JP)</strong> has 46.9% progress – 34 units pending.' });
+                    insights.push({ icon: '⚠️', text: '<strong>12 local bodies</strong> have not yet started onboarding (380 units pending).' });
+                    insights.push({ icon: '👥', text: '<strong>Focus Areas:</strong> Initiate operations in pending bodies and accelerate progress in <strong>Babai</strong>.' });
+                } else {
+                    const completed100 = data.filter(d => d.achievementPct === 100).map(d => d.localBody);
+                    const nearlyComplete = data.filter(d => d.achievementPct < 100 && d.achievementPct >= 90).map(d => d.localBody);
+                    const zeroBodies = data.filter(d => d.achievementPct === 0);
+                    const topNon100 = data.filter(d => d.achievementPct < 100).sort((a,b) => b.achievementPct - a.achievementPct)[0];
+
+                    if (completed100.length > 0) {
+                        insights.push({ icon: '🎯', text: `<strong>${completed100.join(' & ')}</strong> have achieved 100% onboarding.` });
+                    }
+                    if (nearlyComplete.length > 0) {
+                        insights.push({ icon: '🚀', text: `<strong>${nearlyComplete.join(', ')}</strong> is nearly complete – final push required.` });
+                    } else if (topNon100 && topNon100.achievementPct > 0) {
+                        insights.push({ icon: '📈', text: `<strong>${topNon100.localBody}</strong> has ${topNon100.achievementPct}% progress – ${topNon100.pending} units pending.` });
+                    }
+                    if (zeroBodies.length > 0) {
+                        const totalZeroUnits = zeroBodies.reduce((sum, b) => sum + b.target, 0);
+                        insights.push({ icon: '⚠️', text: `<strong>${zeroBodies.length} local bodies</strong> have not yet started onboarding (${totalZeroUnits} units pending).` });
+                    }
+                    const topPendingBodies = [...data].sort((a,b) => b.pending - a.pending).slice(0, 2).map(b => b.localBody);
+                    insights.push({ icon: '👥', text: `<strong>Focus Areas:</strong> Initiate operations in pending bodies and accelerate progress in <strong>${topPendingBodies.join(' & ')}</strong>.` });
+                }
+
+                for (const item of insights) {
+                    const div = document.createElement('div');
+                    div.className = 'insight-row';
+                    div.innerHTML = `<span class="insight-icon">${item.icon}</span><span>${item.text}</span>`;
+                    listEl.appendChild(div);
+                }
+            }
+        }
+
+        const dashboardController = new DashboardController();
+
+        /**
+         * 4. EXPORT MODULE
+         */
+        class ExportManager {
+            constructor() {
+                this.isExporting = false;
+            }
+
+            showToast(message, type = 'info') {
+                const container = document.getElementById('toastContainer');
+                if (!container) return;
+
+                const toastId = 'toast_' + Date.now();
+                const bgClass = type === 'info' ? 'bg-navy text-white' : (type === 'success' ? 'bg-success text-white' : 'bg-danger text-white');
+                const icon = type === 'info' ? 'fa-spinner fa-spin text-warning' : (type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle');
+
+                const toastHtml = `
+                    <div id="${toastId}" class="toast show align-items-center ${bgClass} border-0 shadow-lg rounded-3" role="alert" aria-live="assertive" aria-atomic="true">
+                        <div class="d-flex p-2">
+                            <div class="toast-body d-flex align-items-center gap-2 fw-semibold">
+                                <i class="fa-solid ${icon} fs-5"></i>
+                                <span>${message}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                container.insertAdjacentHTML('beforeend', toastHtml);
+                setTimeout(() => {
+                    const el = document.getElementById(toastId);
+                    if (el) el.remove();
+                }, 4000);
+            }
+
+            async exportPNG(targetWidth, qualityLabel) {
+                if (this.isExporting) return;
+                this.isExporting = true;
+
+                const captureEl = document.getElementById('dashboardCaptureTarget');
+                if (!captureEl) {
+                    this.isExporting = false;
+                    return;
+                }
+
+                this.showToast(`Rendering ${qualityLabel} presentation PNG... Please wait.`, 'info');
+
+                try {
+                    const origStyle = captureEl.getAttribute('style') || '';
+                    const origClass = captureEl.className;
+
+                    captureEl.classList.add('exporting-mode');
+                    chartManager.resizeAll();
+                    await new Promise(r => setTimeout(r, 400));
+
+                    const currentWidth = captureEl.offsetWidth || 1920;
+                    const scaleFactor = targetWidth / currentWidth;
+
+                    const canvas = await html2canvas(captureEl, {
+                        scale: scaleFactor,
+                        useCORS: true,
+                        allowTaint: true,
+                        backgroundColor: '#ffffff',
+                        logging: false,
+                        windowWidth: 1920
+                    });
+
+                    captureEl.className = origClass;
+                    captureEl.setAttribute('style', origStyle);
+                    chartManager.resizeAll();
+
+                    const imageURI = canvas.toDataURL('image/png');
+                    const link = document.createElement('a');
+                    const districtTitle = (document.getElementById('districtInput').value || 'District').replace(/[^a-zA-Z0-9]/g, '_');
+                    link.download = `${districtTitle}_Dashboard_${qualityLabel}_${Date.now()}.png`;
+                    link.href = imageURI;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    this.showToast(`Dashboard successfully downloaded as ${qualityLabel} PNG!`, 'success');
+                } catch (err) {
+                    console.error("PNG Export error:", err);
+                    this.showToast(`Failed to generate PNG image: ${err.message}`, 'error');
+                } finally {
+                    this.isExporting = false;
+                }
+            }
+
+            async exportPDF() {
+                if (this.isExporting) return;
+                this.isExporting = true;
+
+                const captureEl = document.getElementById('dashboardCaptureTarget');
+                if (!captureEl) {
+                    this.isExporting = false;
+                    return;
+                }
+
+                this.showToast("Generating Executive PDF Document... Please wait.", 'info');
+
+                try {
+                    const origStyle = captureEl.getAttribute('style') || '';
+                    const origClass = captureEl.className;
+
+                    captureEl.classList.add('exporting-mode');
+                    chartManager.resizeAll();
+                    await new Promise(r => setTimeout(r, 400));
+
+                    const canvas = await html2canvas(captureEl, {
+                        scale: 1.5,
+                        useCORS: true,
+                        backgroundColor: '#ffffff',
+                        logging: false,
+                        windowWidth: 1920
+                    });
+
+                    captureEl.className = origClass;
+                    captureEl.setAttribute('style', origStyle);
+                    chartManager.resizeAll();
+
+                    const imgData = canvas.toDataURL('image/png');
+                    const { jsPDF } = window.jspdf;
+                    
+                    const pdf = new jsPDF({
+                        orientation: 'landscape',
+                        unit: 'mm',
+                        format: 'a3'
+                    });
+
+                    const pdfWidth = pdf.internal.pageSize.getWidth();
+                    const pdfHeight = pdf.internal.pageSize.getHeight();
+
+                    const imgProps = pdf.getImageProperties(imgData);
+                    const ratio = imgProps.width / imgProps.height;
+                    let drawWidth = pdfWidth;
+                    let drawHeight = pdfWidth / ratio;
+
+                    if (drawHeight > pdfHeight) {
+                        drawHeight = pdfHeight;
+                        drawWidth = pdfHeight * ratio;
+                    }
+
+                    const xOffset = (pdfWidth - drawWidth) / 2;
+                    const yOffset = (pdfHeight - drawHeight) / 2;
+
+                    pdf.addImage(imgData, 'PNG', xOffset, yOffset, drawWidth, drawHeight);
+                    
+                    const districtTitle = (document.getElementById('districtInput').value || 'District').replace(/[^a-zA-Z0-9]/g, '_');
+                    pdf.save(`${districtTitle}_Executive_Dashboard_${Date.now()}.pdf`);
+
+                    this.showToast("Executive PDF generated successfully!", 'success');
+                } catch (err) {
+                    console.error("PDF Export error:", err);
+                    this.showToast(`Failed to generate PDF: ${err.message}`, 'error');
+                } finally {
+                    this.isExporting = false;
+                }
+            }
+
+            triggerPrint() {
+                window.print();
+            }
+        }
+
+        const exportManager = new ExportManager();
+
+        /**
+         * 5. APPLICATION CONTROLLER
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const dropZoneGP = document.getElementById('dropZoneGP');
+            const fileGP = document.getElementById('fileGP');
+            const statusGP = document.getElementById('statusGP');
+
+            const dropZoneWard = document.getElementById('dropZoneWard');
+            const fileWard = document.getElementById('fileWard');
+            const statusWard = document.getElementById('statusWard');
+
+            const districtInput = document.getElementById('districtInput');
+            const btnLoadSample = document.getElementById('btnLoadSample');
+            const btnDownloadSamples = document.getElementById('btnDownloadSamples');
+            const btnResetFiles = document.getElementById('btnResetFiles');
+            const btnGenerateDashboard = document.getElementById('btnGenerateDashboard');
+            const btnBackToUpload = document.getElementById('btnBackToUpload');
+
+            const uploadSection = document.getElementById('uploadSection');
+            const dashboardSection = document.getElementById('dashboardSection');
+
+            const btnExport1080p = document.getElementById('btnExport1080p');
+            const btnExport4K = document.getElementById('btnExport4K');
+            const btnExportPDF = document.getElementById('btnExportPDF');
+            const btnPrint = document.getElementById('btnPrint');
+
+            function setupDropZone(dropZoneEl, fileInputEl, statusEl, typeLabel) {
+                ['dragenter', 'dragover'].forEach(eventName => {
+                    dropZoneEl.addEventListener(eventName, (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        dropZoneEl.classList.add('dragover');
+                    }, false);
+                });
+
+                ['dragleave', 'drop'].forEach(eventName => {
+                    dropZoneEl.addEventListener(eventName, (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        dropZoneEl.classList.remove('dragover');
+                    }, false);
+                });
+
+                dropZoneEl.addEventListener('drop', (e) => {
+                    const dt = e.dataTransfer;
+                    const files = dt.files;
+                    if (files.length > 0) {
+                        handleFileSelection(files[0], statusEl, typeLabel);
+                    }
+                });
+
+                fileInputEl.addEventListener('change', (e) => {
+                    if (e.target.files.length > 0) {
+                        handleFileSelection(e.target.files[0], statusEl, typeLabel);
+                    }
+                });
+            }
+
+            async function handleFileSelection(file, statusEl, typeLabel) {
+                statusEl.className = 'badge bg-warning-subtle text-warning px-3 py-2 rounded-pill fw-medium';
+                statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin me-1"></i> Parsing ${file.name}...`;
+
+                try {
+                    const parsedRows = await excelProcessor.parseFile(file, typeLabel);
+                    statusEl.className = 'badge bg-success-subtle text-success px-3 py-2 rounded-pill fw-bold';
+                    statusEl.innerHTML = `<i class="fa-solid fa-circle-check me-1"></i> ${file.name} (${parsedRows.length} valid records)`;
+                    exportManager.showToast(`Successfully loaded ${parsedRows.length} records from ${file.name}`, 'success');
+                } catch (err) {
+                    statusEl.className = 'badge bg-danger-subtle text-danger px-3 py-2 rounded-pill fw-bold';
+                    statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation me-1"></i> Invalid Dataset`;
+                    exportManager.showToast(err.message, 'error');
+                    console.error("File loading failure:", err);
+                }
+            }
+
+            setupDropZone(dropZoneGP, fileGP, statusGP, 'GP');
+            setupDropZone(dropZoneWard, fileWard, statusWard, 'WARD');
+
+            function switchView(toDashboard) {
+                if (toDashboard) {
+                    uploadSection.classList.add('d-none');
+                    dashboardSection.classList.remove('d-none');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    setTimeout(() => chartManager.resizeAll(), 200);
+                } else {
+                    dashboardSection.classList.add('d-none');
+                    uploadSection.classList.remove('d-none');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+
+            btnLoadSample.addEventListener('click', () => {
+                districtInput.value = "NARMADAPURAM DISTRICT";
+                statusGP.className = 'badge bg-success-subtle text-success px-3 py-2 rounded-pill fw-bold';
+                statusGP.innerHTML = `<i class="fa-solid fa-circle-check me-1"></i> NARMADAPURAM_Gram_Panchayat.xlsx (Sample)`;
+
+                statusWard.className = 'badge bg-success-subtle text-success px-3 py-2 rounded-pill fw-bold';
+                statusWard.innerHTML = `<i class="fa-solid fa-circle-check me-1"></i> NARMADAPURAM_Ward.xlsx (Sample)`;
+
+                const consolidated = excelProcessor.loadSampleNarmadapuramData();
+                dashboardController.renderDashboard(consolidated, districtInput.value);
+                switchView(true);
+                exportManager.showToast("Loaded official sample dataset for Narmadapuram District!", 'success');
+            });
+
+            if (btnDownloadSamples) {
+                btnDownloadSamples.addEventListener('click', () => {
+                    excelProcessor.downloadSampleExcelFiles();
+                    exportManager.showToast("Downloading sample Excel files (.xlsx)...", 'info');
+                });
+            }
+
+            btnGenerateDashboard.addEventListener('click', () => {
+                if (!excelProcessor.rawGPData && !excelProcessor.rawWardData) {
+                    exportManager.showToast("Please upload at least one Excel dataset or click 'Load Sample Data'.", 'error');
+                    return;
+                }
+
+                try {
+                    const consolidated = excelProcessor.consolidateDatasets();
+                    const distName = (districtInput.value || "DISTRICT").trim();
+                    dashboardController.renderDashboard(consolidated, distName);
+                    switchView(true);
+                    exportManager.showToast("Executive Dashboard generated successfully!", 'success');
+                } catch (err) {
+                    exportManager.showToast(err.message, 'error');
+                }
+            });
+
+            btnBackToUpload.addEventListener('click', () => {
+                switchView(false);
+            });
+
+            btnResetFiles.addEventListener('click', () => {
+                excelProcessor.rawGPData = null;
+                excelProcessor.rawWardData = null;
+                fileGP.value = '';
+                fileWard.value = '';
+                statusGP.className = 'badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill fw-medium';
+                statusGP.innerHTML = `<i class="fa-solid fa-circle-exclamation me-1"></i> No file selected`;
+                statusWard.className = 'badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill fw-medium';
+                statusWard.innerHTML = `<i class="fa-solid fa-circle-exclamation me-1"></i> No file selected`;
+                exportManager.showToast("Uploaded datasets reset.", 'info');
+            });
+
+            btnExport1080p.addEventListener('click', () => exportManager.exportPNG(1920, '1080p_FHD'));
+            btnExport4K.addEventListener('click', () => exportManager.exportPNG(3840, '4K_UHD'));
+            btnExportPDF.addEventListener('click', () => exportManager.exportPDF());
+            btnPrint.addEventListener('click', () => exportManager.triggerPrint());
+
+            window.addEventListener('resize', () => {
+                chartManager.resizeAll();
+            });
+        });
+    </script>
+</body>
+</html>

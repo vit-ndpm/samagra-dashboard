@@ -1,0 +1,416 @@
+/* ==========================================================================
+   SAMAGRA DASHBOARD GENERATOR – HIGH DEFINITION EXECUTIVE DESIGN SYSTEM
+   Exact match to Narmadapuram District Official Dashboard Specifications
+   ========================================================================== */
+
+:root {
+    --navy-primary: #0f2862;
+    --navy-dark: #08183e;
+    
+    --kpi-blue: #0d6efd;
+    --kpi-blue-bg: #f3f8ff;
+    --kpi-blue-border: #9ec5fe;
+
+    --kpi-green: #198754;
+    --kpi-green-bg: #f2fbf6;
+    --kpi-green-border: #a3cfbb;
+
+    --kpi-red: #dc3545;
+    --kpi-red-bg: #fff5f6;
+    --kpi-red-border: #f1aeb5;
+
+    --kpi-purple: #6f42c1;
+    --kpi-purple-bg: #f8f5ff;
+    --kpi-purple-border: #c5b3e6;
+
+    --chart-green: #198754;
+    --chart-red: #dc3545;
+    --gold-accent: #ffc107;
+    
+    --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    --card-shadow: 0 4px 15px rgba(15, 40, 98, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: #f0f4f8;
+    color: #212529;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .fw-extrabold {
+    font-family: var(--font-heading);
+}
+
+.fw-extrabold {
+    font-weight: 800 !important;
+}
+
+.bg-navy {
+    background-color: var(--navy-primary) !important;
+}
+
+/* ==========================================================================
+   1. DASHBOARD SHEET WRAPPER (MATCHING REFERENCE EXACTLY)
+   ========================================================================== */
+
+.dashboard-canvas {
+    padding: 24px 16px;
+    background-color: #f0f4f8;
+}
+
+.dashboard-sheet {
+    max-width: 1720px;
+    width: 100%;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px 36px;
+    box-shadow: 0 15px 40px rgba(15, 40, 98, 0.1);
+    border: 1.5px solid #d0e1f9;
+}
+
+/* ==========================================================================
+   2. HEADER BANNER (ROYAL NAVY WITH GOLD SUBTITLE)
+   ========================================================================== */
+
+.exec-header {
+    background-color: var(--navy-primary);
+    border-radius: 12px;
+    padding: 24px 32px;
+    box-shadow: 0 6px 18px rgba(15, 40, 98, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.exec-header-title h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 4px 0;
+    letter-spacing: -0.01em;
+}
+
+.exec-header-title h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gold-accent);
+    margin: 0;
+}
+
+.date-badge {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   3. KPI CARDS ROW (LEFT ICON + RIGHT ALIGNED METRIC)
+   ========================================================================== */
+
+.kpi-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+}
+
+.kpi-card.card-blue {
+    border: 2px solid var(--kpi-blue);
+    background: linear-gradient(135deg, var(--kpi-blue-bg) 0%, #ffffff 60%);
+}
+
+.kpi-card.card-green {
+    border: 2px solid var(--kpi-green);
+    background: linear-gradient(135deg, var(--kpi-green-bg) 0%, #ffffff 60%);
+}
+
+.kpi-card.card-red {
+    border: 2px solid var(--kpi-red);
+    background: linear-gradient(135deg, var(--kpi-red-bg) 0%, #ffffff 60%);
+}
+
+.kpi-card.card-purple {
+    border: 2px solid var(--kpi-purple);
+    background: linear-gradient(135deg, var(--kpi-purple-bg) 0%, #ffffff 60%);
+}
+
+.kpi-icon-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icon-circle-blue { background: #e0effe; color: var(--kpi-blue); }
+.icon-circle-green { background: #e2f6eb; color: var(--kpi-green); }
+.icon-circle-red { background: #fee8ea; color: var(--kpi-red); }
+.icon-circle-purple { background: #f0eafb; color: var(--kpi-purple); }
+
+.kpi-content {
+    text-align: right;
+}
+
+.kpi-title {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.kpi-value {
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 4px;
+    font-family: var(--font-heading);
+}
+
+.kpi-subtext {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #495057;
+}
+
+/* ==========================================================================
+   4. MAIN STACKED BAR CHART SECTION
+   ========================================================================== */
+
+.chart-card {
+    background: #ffffff;
+    border: 1.5px solid #bcd0eb;
+    border-radius: 12px;
+    padding: 24px 30px;
+    box-shadow: var(--card-shadow);
+}
+
+.chart-header-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--navy-primary);
+    text-align: center;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+}
+
+.chart-legends {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.legend-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+}
+
+.bg-completed { background-color: var(--chart-green); }
+.bg-pending { background-color: var(--chart-red); }
+
+.chart-canvas-wrapper {
+    height: 480px;
+    width: 100%;
+}
+
+/* ==========================================================================
+   5. BOTTOM 3-BOX ROW (EXACT SECTION MATCH)
+   ========================================================================== */
+
+.box-card {
+    background: #ffffff;
+    border: 1.5px solid #bcd0eb;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.box-header-navy {
+    background-color: var(--navy-primary);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    padding: 10px 16px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.box-body {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Performance Table */
+.status-sq {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.sq-green { background-color: #198754; }
+.sq-lightgreen { background-color: #7cda9a; }
+.sq-orange { background-color: #fd9843; }
+.sq-red { background-color: #dc3545; }
+
+.perf-table td {
+    padding: 10px 6px;
+    border-bottom: 1px dashed #dee2e6;
+    font-size: 0.92rem;
+}
+
+.perf-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Donut Box Layout */
+.donut-flex-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.donut-wrapper {
+    position: relative;
+    width: 180px;
+    height: 180px;
+}
+
+.donut-center-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.donut-legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.donut-leg-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.88rem;
+}
+
+/* Key Insights List */
+.insights-hd-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.insight-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: #212529;
+}
+
+.insight-icon {
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* ==========================================================================
+   6. EXPORT / PRINT OVERRIDES
+   ========================================================================== */
+
+.exporting-mode {
+    background-color: #ffffff !important;
+    width: 1920px !important;
+    padding: 20px !important;
+}
+
+.exporting-mode .dashboard-sheet {
+    max-width: 1880px !important;
+    padding: 28px 36px !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+@media print {
+    body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .toast-container,
+    .upload-section,
+    .dashboard-toolbar {
+        display: none !important;
+    }
+
+    .dashboard-section {
+        display: block !important;
+    }
+
+    .dashboard-canvas {
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    .dashboard-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+}

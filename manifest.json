@@ -1,0 +1,24 @@
+{
+  "name": "Samagra Dashboard Generator – Executive PWA",
+  "short_name": "Samagra Dashboard",
+  "description": "Automated Executive Dashboard Generator for Local Body Onboarding Progress from Gram Panchayat and Ward Excel datasets.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0b1e47",
+  "theme_color": "#0b1e47",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/fluency/192/dashboard.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://img.icons8.com/fluency/512/dashboard.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
