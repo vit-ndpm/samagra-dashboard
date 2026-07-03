@@ -4,430 +4,665 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Samagra Dashboard Generator – Executive PWA</title>
-    <meta name="description" content="Automated Executive Dashboard Generator for Local Body Onboarding Progress from Excel datasets.">
+    <meta name="description" content="Executive Dashboard Generator for Local Body Onboarding – District, Local Body, Wards & Gram Panchayat sectional views.">
     <meta name="theme-color" content="#0f2862">
-    
-    <!-- PWA Manifest -->
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="https://img.icons8.com/fluency/192/dashboard.png">
 
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap 5 CSS -->
+    <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- FontAwesome & Material Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
 
-    <!-- Custom Executive Styles -->
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Toast Notification Container for User Alerts -->
-    <div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer" style="z-index: 1100;"></div>
+<div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer" style="z-index:1100;"></div>
 
-    <!-- MAIN APP CONTAINER -->
-    <div class="app-wrapper">
-        
-        <!-- SECTION 1: UPLOAD & CONFIGURATION PANEL -->
-        <section id="uploadSection" class="upload-section container py-5">
-            <div class="row justify-content-center">
-                <div class="col-lg-10 col-xl-9">
-                    
-                    <!-- App Brand Header -->
-                    <div class="text-center mb-5">
-                        <div class="brand-badge d-inline-flex align-items-center gap-2 mb-3">
-                            <span class="material-symbols-outlined text-warning">verified_user</span>
-                            <span>GOVERNMENT EXECUTIVE TOOLKIT</span>
-                        </div>
-                        <h1 class="display-5 fw-bold text-dark mb-2">Samagra Dashboard Generator</h1>
-                        <p class="text-muted lead">Transform Gram Panchayat and Ward Excel datasets into presentation-ready, high-definition executive dashboards in seconds.</p>
+<div class="app-wrapper">
+
+    <!-- ═══════════════════════════════════════════════════════════
+         UPLOAD & CONFIGURATION PANEL
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="uploadSection" class="upload-section container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-11 col-xl-10">
+
+                <!-- Hero -->
+                <div class="text-center mb-5">
+                    <div class="brand-badge d-inline-flex align-items-center gap-2 mb-4">
+                        <span class="material-symbols-outlined" style="font-size:1rem;">verified_user</span>
+                        <span>Government Executive Toolkit &nbsp;·&nbsp; Madhya Pradesh</span>
                     </div>
+                    <h1 class="hero-title mb-3">Samagra <span class="accent">Dashboard</span> Generator</h1>
+                    <p class="hero-subtitle mb-0">
+                        Upload Gram Panchayat, Ward &amp; Local Body Excel files to generate a
+                        <strong>4-section executive dashboard</strong> — District Overview, Local Body, Wards &amp; Gram Panchayat.
+                    </p>
+                </div>
 
-                    <!-- Main Upload Card -->
-                    <div class="card executive-card shadow-lg border-0 mb-4">
-                        <div class="card-header bg-navy text-white p-4 d-flex justify-content-between align-items-center">
-                            <div>
-                                <h4 class="mb-1 fw-bold"><i class="fa-solid fa-cloud-arrow-up text-warning me-2"></i> Dataset Upload & Configuration</h4>
-                                <span class="small text-white-50">Upload standard Excel (.xlsx, .xls) files containing 'Local Body' and 'Status' columns</span>
+                <!-- Upload Card -->
+                <div class="card executive-card border-0 mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4 class="mb-1 fw-bold text-white d-flex align-items-center gap-2">
+                                <i class="fa-solid fa-cloud-arrow-up text-warning"></i>
+                                Dataset Upload &amp; Configuration
+                            </h4>
+                            <span class="small" style="color:rgba(255,255,255,0.5);">Upload standard Excel (.xlsx / .xls) files · Supports drag &amp; drop</span>
+                        </div>
+                        <button id="btnLoadSample" type="button">
+                            <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Load Sample Data
+                        </button>
+                    </div>
+                    <div class="card-body">
+
+                        <!-- District Input -->
+                        <div class="mb-4 pb-4 border-bottom">
+                            <label for="districtInput" class="form-label fw-bold text-dark d-flex align-items-center gap-2 mb-2">
+                                <i class="fa-solid fa-location-dot text-primary"></i> District / Report Title
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light fw-bold text-muted" style="font-size:.75rem;letter-spacing:.06em;">DISTRICT</span>
+                                <input type="text" id="districtInput" class="form-control form-control-lg fw-bold"
+                                    value="NARMADAPURAM DISTRICT" placeholder="Enter District Name">
                             </div>
-                            <button id="btnLoadSample" type="button" class="btn btn-warning fw-semibold btn-sm d-flex align-items-center gap-1 shadow-sm">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample Data
+                            <div class="form-text mt-1">Appears on the generated dashboard header banner.</div>
+                        </div>
+
+                        <!-- Section label: Gram Panchayat -->
+                        <div class="section-upload-label">
+                            <span class="badge-section gp"><i class="fa-solid fa-building-wheat me-1"></i>Section 4 — Gram Panchayat</span>
+                            <span class="section-upload-desc">Rural GP &amp; Janpad Panchayat status data</span>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="drop-zone-card p-4 text-center rounded-4" id="dropZoneGP">
+                                    <input type="file" id="fileGP" accept=".xlsx,.xls,.csv" class="file-input-hidden">
+                                    <div class="icon-circle bg-success-subtle text-success mx-auto mb-3">
+                                        <i class="fa-solid fa-building-wheat fs-3"></i>
+                                    </div>
+                                    <h6 class="fw-bold mb-1">1. Gram Panchayat Data</h6>
+                                    <p class="text-muted small mb-3">Upload GP / Janpad Panchayat dataset</p>
+                                    <span id="statusGP" class="badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill fw-medium">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i> No file selected
+                                    </span>
+                                    <div class="mt-3">
+                                        <label for="fileGP" class="btn btn-outline-success btn-sm px-4 fw-semibold" style="position:relative;z-index:3;">Browse File</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center">
+                                <div class="upload-info-panel gp-info">
+                                    <i class="fa-solid fa-circle-info text-success mb-2 fs-4"></i>
+                                    <p class="small text-muted mb-0">Contains Gram Panchayat and Janpad Panchayat bodies. Required columns: <strong>Local Body</strong> and <strong>Status</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section label: Wards -->
+                        <div class="section-upload-label">
+                            <span class="badge-section ward"><i class="fa-solid fa-city me-1"></i>Section 3 — Wards</span>
+                            <span class="section-upload-desc">Urban ward-level onboarding status data</span>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="drop-zone-card p-4 text-center rounded-4" id="dropZoneWard">
+                                    <input type="file" id="fileWard" accept=".xlsx,.xls,.csv" class="file-input-hidden">
+                                    <div class="icon-circle bg-info-subtle text-info mx-auto mb-3">
+                                        <i class="fa-solid fa-city fs-3"></i>
+                                    </div>
+                                    <h6 class="fw-bold mb-1">2. Urban Ward Data</h6>
+                                    <p class="text-muted small mb-3">Upload ward-level status dataset</p>
+                                    <span id="statusWard" class="badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill fw-medium">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i> No file selected
+                                    </span>
+                                    <div class="mt-3">
+                                        <label for="fileWard" class="btn btn-outline-info btn-sm px-4 fw-semibold" style="position:relative;z-index:3;">Browse File</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center">
+                                <div class="upload-info-panel ward-info">
+                                    <i class="fa-solid fa-circle-info text-info mb-2 fs-4"></i>
+                                    <p class="small text-muted mb-0">Contains Nagar Panchayat ward-level bodies. Required columns: <strong>Local Body</strong> and <strong>Status</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section label: Local Body -->
+                        <div class="section-upload-label">
+                            <span class="badge-section lb"><i class="fa-solid fa-building-columns me-1"></i>Section 2 — Local Body</span>
+                            <span class="section-upload-desc">Narmadapuram_localbody onboarding report</span>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="drop-zone-card drop-zone-lb p-4 text-center rounded-4" id="dropZoneLocalBody">
+                                    <input type="file" id="fileLocalBody" accept=".xlsx,.xls,.csv" class="file-input-hidden">
+                                    <div class="icon-circle bg-warning-subtle text-warning mx-auto mb-3">
+                                        <i class="fa-solid fa-building-columns fs-3"></i>
+                                    </div>
+                                    <h6 class="fw-bold mb-1">3. Local Body Onboarding</h6>
+                                    <p class="text-muted small mb-3">Upload <em>Narmadapuram_localbody</em> report</p>
+                                    <span id="statusLocalBody" class="badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill fw-medium">
+                                        <i class="fa-solid fa-circle-exclamation me-1"></i> No file selected
+                                    </span>
+                                    <div class="mt-3">
+                                        <label for="fileLocalBody" class="btn btn-outline-warning btn-sm px-4 fw-semibold" style="position:relative;z-index:3;">Browse File</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center">
+                                <div class="upload-info-panel lb-info">
+                                    <i class="fa-solid fa-circle-info text-warning mb-2 fs-4"></i>
+                                    <p class="small text-muted mb-0">Contains Nagar Parishad &amp; local body officer assignments. Required columns: <strong>Local Body</strong> and <strong>Status</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Footer -->
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 pt-3 border-top">
+                            <button id="btnDownloadSamples" type="button" class="btn btn-link text-decoration-none text-muted small p-0 d-flex align-items-center gap-1">
+                                <i class="fa-solid fa-download"></i> Download Sample Excel Files (.xlsx)
                             </button>
+                            <div class="d-flex gap-2 w-100 w-md-auto">
+                                <button id="btnResetFiles" type="button" class="btn btn-light border px-4 fw-semibold">Reset</button>
+                                <button id="btnGenerateDashboard" type="button" class="btn btn-primary btn-lg px-5 fw-bold shadow-sm flex-grow-1 flex-md-grow-0 d-flex align-items-center justify-content-center gap-2">
+                                    <i class="fa-solid fa-chart-pie"></i> Generate Executive Dashboard
+                                </button>
+                            </div>
                         </div>
-                        <div class="card-body p-4 p-md-5">
-                            
-                            <!-- District Configuration -->
-                            <div class="mb-4 pb-3 border-bottom">
-                                <label for="districtInput" class="form-label fw-bold text-dark d-flex align-items-center gap-2">
-                                    <i class="fa-solid fa-location-dot text-primary"></i> District / Report Title
-                                </label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light fw-semibold text-muted">DISTRICT</span>
-                                    <input type="text" id="districtInput" class="form-control form-control-lg fw-bold" value="NARMADAPURAM DISTRICT" placeholder="Enter District Name (e.g. NARMADAPURAM)">
-                                </div>
-                                <div class="form-text">This title will be prominently featured on the generated header banner.</div>
-                            </div>
 
-                            <!-- Upload Grid -->
-                            <div class="row g-4 mb-4">
-                                <!-- File 1: Gram Panchayat -->
-                                <div class="col-md-6">
-                                    <div class="drop-zone-card h-100 p-4 text-center rounded-4 border-2 border-dashed position-relative transition-all" id="dropZoneGP">
-                                        <input type="file" id="fileGP" accept=".xlsx, .xls, .csv" class="file-input-hidden">
-                                        <div class="icon-circle bg-primary-subtle text-primary mx-auto mb-3">
-                                            <i class="fa-solid fa-building-wheat fs-3"></i>
-                                        </div>
-                                        <h5 class="fw-bold mb-1">1. Gram Panchayat Data</h5>
-                                        <p class="text-muted small mb-3">Upload rural local body status dataset</p>
-                                        <span id="statusGP" class="badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill fw-medium">
-                                            <i class="fa-solid fa-circle-exclamation me-1"></i> No file selected
-                                        </span>
-                                        <div class="mt-3">
-                                            <label for="fileGP" class="btn btn-outline-primary btn-sm px-4 fw-semibold stretched-link">
-                                                Browse File
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
+                    </div>
+                </div>
 
-                                <!-- File 2: Ward Data -->
-                                <div class="col-md-6">
-                                    <div class="drop-zone-card h-100 p-4 text-center rounded-4 border-2 border-dashed position-relative transition-all" id="dropZoneWard">
-                                        <input type="file" id="fileWard" accept=".xlsx, .xls, .csv" class="file-input-hidden">
-                                        <div class="icon-circle bg-info-subtle text-info mx-auto mb-3">
-                                            <i class="fa-solid fa-city fs-3"></i>
-                                        </div>
-                                        <h5 class="fw-bold mb-1">2. Urban Ward Data</h5>
-                                        <p class="text-muted small mb-3">Upload urban local body status dataset</p>
-                                        <span id="statusWard" class="badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill fw-medium">
-                                            <i class="fa-solid fa-circle-exclamation me-1"></i> No file selected
-                                        </span>
-                                        <div class="mt-3">
-                                            <label for="fileWard" class="btn btn-outline-info btn-sm px-4 fw-semibold stretched-link">
-                                                Browse File
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Processing Status & Action Buttons -->
-                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 pt-3 border-top">
-                                <div class="d-flex align-items-center gap-2">
-                                    <button id="btnDownloadSamples" type="button" class="btn btn-link text-decoration-none text-muted small p-0 d-flex align-items-center gap-1">
-                                        <i class="fa-solid fa-download"></i> Download Sample Excel Files (.xlsx)
-                                    </button>
-                                </div>
-                                <div class="d-flex gap-2 w-100 w-md-auto">
-                                    <button id="btnResetFiles" type="button" class="btn btn-light border px-4 fw-semibold">
-                                        Reset
-                                    </button>
-                                    <button id="btnGenerateDashboard" type="button" class="btn btn-primary btn-lg px-5 fw-bold shadow-sm flex-grow-1 flex-md-grow-0 d-flex align-items-center justify-content-center gap-2">
-                                        <i class="fa-solid fa-chart-pie"></i> Generate Executive Dashboard
-                                    </button>
-                                </div>
-                            </div>
-
+                <!-- Info Card -->
+                <div class="info-tip-card card border-0">
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="material-symbols-outlined text-primary fs-2 mt-1">lightbulb</span>
+                        <div>
+                            <h6 class="fw-bold mb-1">4-Section Dashboard Structure</h6>
+                            <p class="text-muted small mb-0">
+                                <strong>Section 1 – District Overall:</strong> Combined KPIs from all three files.<br>
+                                <strong>Section 2 – Local Body:</strong> Data from the Local Body onboarding file.<br>
+                                <strong>Section 3 – Wards:</strong> Data from the Urban Ward file.<br>
+                                <strong>Section 4 – Gram Panchayat:</strong> Data from the GP file.<br>
+                                At least one file must be uploaded. Sections with no data will show a placeholder.
+                            </p>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Instructions / Info Accordion -->
-                    <div class="card border-0 bg-light rounded-4 p-4">
-                        <div class="d-flex align-items-start gap-3">
-                            <span class="material-symbols-outlined text-primary fs-2">lightbulb</span>
-                            <div>
-                                <h6 class="fw-bold mb-1">Data Processing Specifications</h6>
-                                <p class="text-muted small mb-0">
-                                    The system scans rows for <strong>Local Body</strong> and detects onboarding status. Records marked as <code>ASSIGNED</code> are categorized as <strong>Completed</strong>, while records marked as <code>To be Onboarded</code> are categorized as <strong>Pending</strong>. All local bodies are automatically aggregated and sorted by Target units descending.
-                                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════════════
+         EXECUTIVE DASHBOARD VIEW
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="dashboardSection" class="dashboard-section d-none">
+
+        <!-- Sticky Toolbar -->
+        <div class="dashboard-toolbar py-3 px-4 sticky-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-3">
+                <button id="btnBackToUpload" class="btn btn-outline-secondary btn-sm fw-semibold d-flex align-items-center gap-2 px-3">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </button>
+                <span class="badge bg-success-subtle text-success fw-bold px-3 py-2 rounded-pill d-none d-md-inline-flex align-items-center gap-1">
+                    <i class="fa-solid fa-check-circle"></i> Consolidated Dataset Active
+                </span>
+            </div>
+            <!-- Section Jump Nav -->
+            <div class="section-jump-nav d-none d-lg-flex align-items-center gap-1">
+                <a href="#sec-overall"   class="jump-btn jump-overall">① District</a>
+                <a href="#sec-localbody" class="jump-btn jump-lb">② Local Body</a>
+                <a href="#sec-wards"     class="jump-btn jump-ward">③ Wards</a>
+                <a href="#sec-gp"        class="jump-btn jump-gp">④ Gram Panchayat</a>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2 export-btn-group">
+                <span class="small fw-bold text-muted d-none d-xl-inline"><i class="fa-solid fa-file-export text-primary me-1"></i>Export:</span>
+                <button id="btnExport1080p" class="btn btn-primary btn-sm fw-semibold d-flex align-items-center gap-1 px-3 shadow-sm"><i class="fa-solid fa-image"></i> 1080p</button>
+                <button id="btnExport4K"    class="btn btn-dark btn-sm fw-semibold d-flex align-items-center gap-1 px-3 shadow-sm"><i class="fa-solid fa-gem text-warning"></i> 4K</button>
+                <button id="btnExportPDF"   class="btn btn-danger btn-sm fw-semibold d-flex align-items-center gap-1 px-3 shadow-sm"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+                <button id="btnPrint"       class="btn btn-outline-dark btn-sm fw-semibold d-flex align-items-center gap-1 px-3"><i class="fa-solid fa-print"></i> Print</button>
+            </div>
+        </div>
+
+        <!-- DASHBOARD CAPTURE WRAPPER -->
+        <div id="dashboardCaptureTarget" class="dashboard-canvas">
+            <div class="dashboard-sheet">
+
+                <!-- ══════════════════════════════════════════
+                     SECTION CAPTURE 1: DISTRICT OVERALL
+                     ══════════════════════════════════════════ -->
+                <div class="section-capture" id="captureOverall">
+
+                    <!-- ── EXECUTIVE HEADER ─────────────────── -->
+                    <header class="exec-header mb-3">
+                        <div class="exec-header-emblem">
+                            <div class="header-icon-box"><i class="fa-solid fa-landmark"></i></div>
+                            <div class="exec-header-title">
+                                <h1 id="dashHeaderTitle">NARMADAPURAM DISTRICT – LOCAL BODY ONBOARDING PROGRESS</h1>
+                                <h4>Target vs Achievement · 4-Section Executive Dashboard</h4>
+                                <div class="mt-2 d-flex flex-wrap gap-1" id="headerSourcePills">
+                                    <span class="source-pill source-pill-overall"><i class="fa-solid fa-chart-pie me-1"></i>District Overall</span>
+                                    <span class="source-pill source-pill-lb"><i class="fa-solid fa-building-columns me-1"></i>Local Body</span>
+                                    <span class="source-pill source-pill-ward"><i class="fa-solid fa-city me-1"></i>Wards</span>
+                                    <span class="source-pill source-pill-gp"><i class="fa-solid fa-building-wheat me-1"></i>Gram Panchayat</span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-
-        <!-- SECTION 2: EXECUTIVE DASHBOARD VIEW (Hidden by default) -->
-        <section id="dashboardSection" class="dashboard-section d-none">
-            
-            <!-- Sticky Control & Export Toolbar -->
-            <div class="dashboard-toolbar bg-white border-bottom py-3 px-4 shadow-sm sticky-top d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <div class="d-flex align-items-center gap-3">
-                    <button id="btnBackToUpload" class="btn btn-outline-secondary btn-sm fw-semibold d-flex align-items-center gap-2 px-3">
-                        <i class="fa-solid fa-arrow-left"></i> Back to Configuration
-                    </button>
-                    <span class="text-muted small d-none d-md-inline">|</span>
-                    <span class="badge bg-success-subtle text-success fw-bold px-3 py-2 rounded-pill d-none d-md-inline-flex align-items-center gap-1">
-                        <i class="fa-solid fa-check-circle"></i> Consolidated Dataset Active
-                    </span>
-                </div>
-                
-                <div class="d-flex flex-wrap align-items-center gap-2 export-btn-group">
-                    <span class="small fw-bold text-muted me-2 d-none d-lg-inline"><i class="fa-solid fa-file-export text-primary me-1"></i> Presentation Export:</span>
-                    <button id="btnExport1080p" class="btn btn-primary btn-sm fw-semibold d-flex align-items-center gap-2 px-3 shadow-sm">
-                        <i class="fa-solid fa-image"></i> FHD 1080p PNG
-                    </button>
-                    <button id="btnExport4K" class="btn btn-dark btn-sm fw-semibold d-flex align-items-center gap-2 px-3 shadow-sm">
-                        <i class="fa-solid fa-gem text-warning"></i> 4K UHD PNG
-                    </button>
-                    <button id="btnExportPDF" class="btn btn-danger btn-sm fw-semibold d-flex align-items-center gap-2 px-3 shadow-sm">
-                        <i class="fa-solid fa-file-pdf"></i> PDF Report
-                    </button>
-                    <button id="btnPrint" class="btn btn-outline-dark btn-sm fw-semibold d-flex align-items-center gap-2 px-3">
-                        <i class="fa-solid fa-print"></i> Print
-                    </button>
-                </div>
-            </div>
-
-            <!-- DASHBOARD CAPTURE WRAPPER -->
-            <div id="dashboardCaptureTarget" class="dashboard-canvas">
-                <div class="dashboard-sheet">
-                    
-                    <!-- EXECUTIVE HEADER BANNER -->
-                    <header class="exec-header mb-4">
-                        <div class="exec-header-title">
-                            <h1 id="dashHeaderTitle">NARMADAPURAM DISTRICT – LOCAL BODY ONBOARDING PROGRESS</h1>
-                            <h4>Target vs Achievement Dashboard</h4>
                         </div>
                         <div class="date-badge">
-                            <i class="fa-regular fa-calendar-check fs-3 text-white"></i>
+                            <i class="fa-regular fa-calendar-check fs-3"></i>
                             <div>
-                                <div class="small text-white-50 fw-bold text-uppercase" style="font-size: 0.7rem;">Data as on:</div>
-                                <div id="dashReportDate" class="fw-extrabold fs-6 text-white">25 May 2025</div>
+                                <div class="date-label">Data as on:</div>
+                                <div id="dashReportDate" class="date-value">03 Jul 2026</div>
                             </div>
                         </div>
                     </header>
 
-                    <!-- 4 KPI CARDS ROW (ICON LEFT, METRIC RIGHT) -->
-                    <section class="row g-3 g-md-4 mb-4">
-                        <!-- Card 1: Total Target -->
-                        <div class="col-6 col-xl-3">
-                            <div class="kpi-card card-blue">
-                                <div class="kpi-icon-circle icon-circle-blue">
-                                    <i class="fa-solid fa-bullseye fs-2"></i>
-                                </div>
-                                <div class="kpi-content">
-                                    <div class="kpi-title text-primary">TOTAL TARGET UNITS</div>
-                                    <div id="kpiTotalTarget" class="kpi-value text-primary">0</div>
-                                    <div id="kpiTargetSubtext" class="kpi-subtext">Across 0 Local Bodies</div>
-                                </div>
+                    <!-- Section Banner -->
+                    <div id="sec-overall" class="section-anchor"></div>
+                <div class="section-banner overall-banner mb-3">
+                    <div class="section-banner-icon overall-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                    <div class="section-num">01</div>
+                    <div>
+                        <div class="section-banner-title">District Overall Performance</div>
+                        <div class="section-banner-sub">Combined metrics — All Local Bodies, Wards &amp; Gram Panchayats</div>
+                    </div>
+                </div>
+
+                <!-- Overall KPI Row -->
+                <section class="row g-3 g-md-4 mb-4">
+                    <div class="col-6 col-xl-3 animate-fadein-up">
+                        <div class="kpi-card card-blue">
+                            <div class="kpi-icon-circle icon-circle-blue"><i class="fa-solid fa-bullseye fs-2"></i></div>
+                            <div class="kpi-content">
+                                <div class="kpi-title text-primary">Total Target Units</div>
+                                <div id="oKpiTarget"  class="kpi-value text-primary">0</div>
+                                <div id="oKpiTgtSub"  class="kpi-subtext">Across 0 Local Bodies</div>
                             </div>
                         </div>
-
-                        <!-- Card 2: Completed -->
-                        <div class="col-6 col-xl-3">
-                            <div class="kpi-card card-green">
-                                <div class="kpi-icon-circle icon-circle-green">
-                                    <i class="fa-solid fa-check fs-2"></i>
-                                </div>
-                                <div class="kpi-content">
-                                    <div class="kpi-title text-success">COMPLETED (ASSIGNED)</div>
-                                    <div id="kpiCompleted" class="kpi-value text-success">0</div>
-                                    <div id="kpiCompletedSubtext" class="kpi-subtext">0.0% of Target</div>
-                                </div>
+                    </div>
+                    <div class="col-6 col-xl-3 animate-fadein-up">
+                        <div class="kpi-card card-green">
+                            <div class="kpi-icon-circle icon-circle-green"><i class="fa-solid fa-check fs-2"></i></div>
+                            <div class="kpi-content">
+                                <div class="kpi-title text-success">Completed (Assigned)</div>
+                                <div id="oKpiComp"    class="kpi-value text-success">0</div>
+                                <div id="oKpiCompSub" class="kpi-subtext">0.0% of Target</div>
                             </div>
                         </div>
-
-                        <!-- Card 3: Pending -->
-                        <div class="col-6 col-xl-3">
-                            <div class="kpi-card card-red">
-                                <div class="kpi-icon-circle icon-circle-red">
-                                    <i class="fa-solid fa-hourglass-half fs-2"></i>
-                                </div>
-                                <div class="kpi-content">
-                                    <div class="kpi-title text-danger">PENDING (TO BE ONBOARDED)</div>
-                                    <div id="kpiPending" class="kpi-value text-danger">0</div>
-                                    <div id="kpiPendingSubtext" class="kpi-subtext">0.0% of Target</div>
-                                </div>
+                    </div>
+                    <div class="col-6 col-xl-3 animate-fadein-up">
+                        <div class="kpi-card card-red">
+                            <div class="kpi-icon-circle icon-circle-red"><i class="fa-solid fa-hourglass-half fs-2"></i></div>
+                            <div class="kpi-content">
+                                <div class="kpi-title text-danger">Pending (To be Onboarded)</div>
+                                <div id="oKpiPend"    class="kpi-value text-danger">0</div>
+                                <div id="oKpiPendSub" class="kpi-subtext">0.0% of Target</div>
                             </div>
                         </div>
-
-                        <!-- Card 4: Overall Achievement % -->
-                        <div class="col-6 col-xl-3">
-                            <div class="kpi-card card-purple">
-                                <div class="kpi-icon-circle icon-circle-purple">
-                                    <i class="fa-solid fa-chart-pie fs-2"></i>
-                                </div>
-                                <div class="kpi-content">
-                                    <div class="kpi-title" style="color: var(--kpi-purple);">OVERALL ACHIEVEMENT</div>
-                                    <div id="kpiAchievementPct" class="kpi-value" style="color: var(--kpi-purple);">0%</div>
-                                    <div class="kpi-subtext">District-wide Progress</div>
-                                </div>
+                    </div>
+                    <div class="col-6 col-xl-3 animate-fadein-up">
+                        <div class="kpi-card card-purple">
+                            <div class="kpi-icon-circle icon-circle-purple"><i class="fa-solid fa-chart-pie fs-2"></i></div>
+                            <div class="kpi-content">
+                                <div class="kpi-title" style="color:var(--kpi-purple);">Overall Achievement</div>
+                                <div id="oKpiAch"     class="kpi-value" style="color:var(--kpi-purple);">0%</div>
+                                <div class="kpi-subtext">District-wide Progress</div>
                             </div>
                         </div>
-                    </section>
+                    </div>
+                </section>
 
-                    <!-- MAIN STACKED BAR CHART SECTION -->
-                    <section class="chart-card mb-4 position-relative">
-                        <div class="position-absolute top-0 end-0 mt-3 me-4 d-none d-md-block">
-                            <span class="small fw-bold text-secondary">T = Total Target Units</span>
-                        </div>
-                        <div class="chart-header-title">LOCAL BODY WISE TARGET vs ACHIEVEMENT BREAKDOWN</div>
-                        <div class="chart-legends mb-3">
-                            <div class="legend-pill">
-                                <span class="legend-box bg-completed"></span> Completed (Assigned)
+                <!-- Overall Summary: Perf Table + Donut -->
+                <section class="row g-3 mb-5">
+                    <div class="col-md-8">
+                        <div class="box-card h-100">
+                            <div class="box-header-navy overall-header">DISTRICT PERFORMANCE SUMMARY — ALL BODIES</div>
+                            <div class="box-body">
+                                <table class="table table-borderless table-sm perf-table mb-0">
+                                    <tbody>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-green"></span><span class="fw-bold">Completed (100%)</span></div></td><td class="text-end fw-bold" id="oPerfCompB">—</td><td class="text-end text-muted fw-bold" id="oPerfCompU">—</td></tr>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-lightgreen"></span><span class="fw-bold">Near Completion (&gt;95%)</span></div></td><td class="text-end fw-bold" id="oPerfNearB">—</td><td class="text-end text-muted fw-bold" id="oPerfNearU">—</td></tr>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-orange"></span><span class="fw-bold">Partial Progress (1%–95%)</span></div></td><td class="text-end fw-bold" id="oPerfPartB">—</td><td class="text-end text-muted fw-bold" id="oPerfPartU">—</td></tr>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-red"></span><span class="fw-bold">Not Yet Started (0%)</span></div></td><td class="text-end fw-bold" id="oPerfZeroB">—</td><td class="text-end text-muted fw-bold" id="oPerfZeroU">—</td></tr>
+                                    </tbody>
+                                </table>
                             </div>
-                            <div class="legend-pill">
-                                <span class="legend-box bg-pending"></span> Pending (To be Onboarded)
-                            </div>
                         </div>
-
-                        <!-- Chart Container -->
-                        <div class="chart-canvas-wrapper">
-                            <canvas id="mainStackedBarChart"></canvas>
-                        </div>
-                    </section>
-
-                    <!-- BOTTOM 3-BOX ROW -->
-                    <section class="row g-3 g-md-4 mb-3">
-                        
-                        <!-- Box 1: Performance Summary -->
-                        <div class="col-lg-4">
-                            <div class="box-card">
-                                <div class="box-header-navy">PERFORMANCE SUMMARY</div>
-                                <div class="box-body">
-                                    <div class="table-responsive">
-                                        <table class="table table-borderless table-sm perf-table mb-0">
-                                            <tbody>
-                                                <tr class="align-middle">
-                                                    <td>
-                                                        <div class="d-flex align-items-center gap-2">
-                                                            <span class="status-sq sq-green"></span>
-                                                            <span class="fw-bold text-dark">Completed (100%)</span>
-                                                        </div>
-                                                    </td>
-                                                    <td class="text-end fw-extrabold text-dark" id="perfCompletedBodies">2 Bodies</td>
-                                                    <td class="text-end text-muted fw-bold" id="perfCompletedUnits">48 Units</td>
-                                                </tr>
-                                                <tr class="align-middle">
-                                                    <td>
-                                                        <div class="d-flex align-items-center gap-2">
-                                                            <span class="status-sq sq-lightgreen"></span>
-                                                            <span class="fw-bold text-dark">Near Completion (&gt;95%)</span>
-                                                        </div>
-                                                    </td>
-                                                    <td class="text-end fw-extrabold text-dark" id="perfNearBodies">1 Body</td>
-                                                    <td class="text-end text-muted fw-bold" id="perfNearUnits">1 Unit</td>
-                                                </tr>
-                                                <tr class="align-middle">
-                                                    <td>
-                                                        <div class="d-flex align-items-center gap-2">
-                                                            <span class="status-sq sq-orange"></span>
-                                                            <span class="fw-bold text-dark">Partial Progress (1% - 95%)</span>
-                                                        </div>
-                                                    </td>
-                                                    <td class="text-end fw-extrabold text-dark" id="perfPartialBodies">1 Body</td>
-                                                    <td class="text-end text-muted fw-bold" id="perfPartialUnits">34 Units</td>
-                                                </tr>
-                                                <tr class="align-middle">
-                                                    <td>
-                                                        <div class="d-flex align-items-center gap-2">
-                                                            <span class="status-sq sq-red"></span>
-                                                            <span class="fw-bold text-dark">Not Yet Started (0%)</span>
-                                                        </div>
-                                                    </td>
-                                                    <td class="text-end fw-extrabold text-dark" id="perfZeroBodies">12 Bodies</td>
-                                                    <td class="text-end text-muted fw-bold" id="perfZeroUnits">380 Units</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="box-card h-100">
+                            <div class="box-body p-3">
+                                <div class="donut-flex-container">
+                                    <div class="donut-wrapper">
+                                        <canvas id="overallDonutChart"></canvas>
+                                        <div class="donut-center-label">
+                                            <div class="small text-secondary fw-bold lh-1" style="font-size:.7rem;">Overall<br>Achievement</div>
+                                            <div id="overallDonutCenterPct" class="fs-4 fw-extrabold text-success mt-1">0%</div>
+                                        </div>
+                                    </div>
+                                    <div class="donut-legend-list">
+                                        <div class="donut-leg-item"><i class="fa-solid fa-circle-check text-success fs-5"></i><div><div class="fw-bold text-success" style="font-size:.78rem;">Completed</div><div id="oDonutComp" class="fw-extrabold text-dark">—</div></div></div>
+                                        <div class="donut-leg-item"><i class="fa-solid fa-circle-xmark text-danger fs-5"></i><div><div class="fw-bold text-danger" style="font-size:.78rem;">Pending</div><div id="oDonutPend" class="fw-extrabold text-dark">—</div></div></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </section>
 
-                        <!-- Box 2: Donut Chart Breakdown -->
-                        <div class="col-lg-4">
-                            <div class="box-card">
-                                <div class="box-body p-3">
-                                    <div class="donut-flex-container">
-                                        <div class="donut-wrapper">
-                                            <canvas id="donutChart"></canvas>
-                                            <div class="donut-center-label">
-                                                <div class="small text-secondary fw-bold lh-1" style="font-size: 0.75rem;">Overall<br>Achievement</div>
-                                                <div id="donutCenterPct" class="fs-4 fw-extrabold text-success mt-1">29.4%</div>
-                                            </div>
+                </div><!-- /captureOverall -->
+
+
+                <!-- ══════════════════════════════════════════
+                     SECTION CAPTURE 2: LOCAL BODY
+                     ══════════════════════════════════════════ -->
+                <div class="section-capture" id="captureLocalBody">
+
+                    <!-- Mini header (shown only in export/print mode) -->
+                    <div class="section-mini-header">
+                        <div class="smh-left">
+                            <div class="smh-district" id="mhDistrict_captureLocalBody"></div>
+                            <div class="smh-section"><i class="fa-solid fa-building-columns me-2"></i>Section 02 · Local Body Wise Performance</div>
+                        </div>
+                        <div class="smh-right">
+                            <div class="smh-date" id="mhDate_captureLocalBody"></div>
+                            <div class="smh-badge">LOCAL BODY</div>
+                        </div>
+                    </div>
+
+                    <div id="sec-localbody" class="section-anchor"></div>
+                <div class="section-banner lb-banner mb-3">
+                    <div class="section-banner-icon lb-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <div class="section-num">02</div>
+                    <div>
+                        <div class="section-banner-title">Local Body Wise Performance</div>
+                        <div class="section-banner-sub">Source: Narmadapuram_localbody report — Nagar Parishad &amp; officer assignments</div>
+                    </div>
+                </div>
+
+                <section class="row g-3 mb-3">
+                    <div class="col-6 col-md-3"><div class="kpi-card kpi-card-sm card-blue"><div class="kpi-icon-circle-sm icon-circle-blue"><i class="fa-solid fa-bullseye"></i></div><div class="kpi-content"><div class="kpi-title text-primary">LB Target</div><div id="lbKpiTarget" class="kpi-value-sm text-primary">0</div><div id="lbKpiTgtSub" class="kpi-subtext">0 Bodies</div></div></div></div>
+                    <div class="col-6 col-md-3"><div class="kpi-card kpi-card-sm card-green"><div class="kpi-icon-circle-sm icon-circle-green"><i class="fa-solid fa-check"></i></div><div class="kpi-content"><div class="kpi-title text-success">Completed</div><div id="lbKpiComp" class="kpi-value-sm text-success">0</div><div id="lbKpiCompSub" class="kpi-subtext">0.0%</div></div></div></div>
+                    <div class="col-6 col-md-3"><div class="kpi-card kpi-card-sm card-red"><div class="kpi-icon-circle-sm icon-circle-red"><i class="fa-solid fa-hourglass-half"></i></div><div class="kpi-content"><div class="kpi-title text-danger">Pending</div><div id="lbKpiPend" class="kpi-value-sm text-danger">0</div><div id="lbKpiPendSub" class="kpi-subtext">0.0%</div></div></div></div>
+                    <div class="col-6 col-md-3"><div class="kpi-card kpi-card-sm card-purple"><div class="kpi-icon-circle-sm icon-circle-purple"><i class="fa-solid fa-chart-pie"></i></div><div class="kpi-content"><div class="kpi-title" style="color:var(--kpi-purple);">Achievement</div><div id="lbKpiAch" class="kpi-value-sm" style="color:var(--kpi-purple);">0%</div><div class="kpi-subtext">LB Progress</div></div></div></div>
+                </section>
+
+                <section class="chart-card mb-3 section-chart-card lb-chart-card">
+                    <div class="chart-header-title">LOCAL BODY – TARGET vs ACHIEVEMENT BREAKDOWN</div>
+                    <div class="chart-legends mb-2">
+                        <div class="legend-pill"><span class="legend-box bg-completed"></span> Completed</div>
+                        <div class="legend-pill"><span class="legend-box bg-pending"></span> Pending</div>
+                    </div>
+                    <div class="chart-canvas-wrapper"><canvas id="lbStackedBarChart"></canvas></div>
+                </section>
+
+                <section class="row g-3 mb-5">
+                    <div class="col-lg-4">
+                        <div class="box-card h-100">
+                            <div class="box-header-navy lb-header">LOCAL BODY PERFORMANCE SUMMARY</div>
+                            <div class="box-body">
+                                <table class="table table-borderless table-sm perf-table mb-0">
+                                    <tbody>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-green"></span><span class="fw-bold">Completed (100%)</span></div></td><td class="text-end fw-bold" id="lbPerfCompB">—</td><td class="text-end text-muted fw-bold" id="lbPerfCompU">—</td></tr>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-lightgreen"></span><span class="fw-bold">Near (&gt;95%)</span></div></td><td class="text-end fw-bold" id="lbPerfNearB">—</td><td class="text-end text-muted fw-bold" id="lbPerfNearU">—</td></tr>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-orange"></span><span class="fw-bold">Partial (1–95%)</span></div></td><td class="text-end fw-bold" id="lbPerfPartB">—</td><td class="text-end text-muted fw-bold" id="lbPerfPartU">—</td></tr>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-red"></span><span class="fw-bold">Not Started (0%)</span></div></td><td class="text-end fw-bold" id="lbPerfZeroB">—</td><td class="text-end text-muted fw-bold" id="lbPerfZeroU">—</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="box-card h-100">
+                            <div class="box-body p-3">
+                                <div class="donut-flex-container">
+                                    <div class="donut-wrapper">
+                                        <canvas id="lbDonutChart"></canvas>
+                                        <div class="donut-center-label">
+                                            <div class="small text-secondary fw-bold lh-1" style="font-size:.65rem;">LB<br>Achievement</div>
+                                            <div id="lbDonutCenterPct" class="fs-4 fw-extrabold text-success mt-1">0%</div>
                                         </div>
-                                        <div class="donut-legend-list">
-                                            <div class="donut-leg-item">
-                                                <i class="fa-solid fa-circle-check text-success fs-5"></i>
-                                                <div>
-                                                    <div class="fw-bold text-success" style="font-size: 0.8rem;">Completed Units</div>
-                                                    <div id="donutLegendCompleted" class="fw-extrabold text-dark">48 (8.2%)</div>
-                                                </div>
-                                            </div>
-                                            <div class="donut-leg-item">
-                                                <i class="fa-solid fa-rocket text-warning fs-5"></i>
-                                                <div>
-                                                    <div class="fw-bold text-warning" style="font-size: 0.8rem;">In Progress Units</div>
-                                                    <div id="donutLegendInProgress" class="fw-extrabold text-dark">34 (5.8%)</div>
-                                                </div>
-                                            </div>
-                                            <div class="donut-leg-item">
-                                                <i class="fa-solid fa-circle-xmark text-danger fs-5"></i>
-                                                <div>
-                                                    <div class="fw-bold text-danger" style="font-size: 0.8rem;">Pending Units</div>
-                                                    <div id="donutLegendPending" class="fw-extrabold text-dark">415 (70.6%)</div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                    </div>
+                                    <div class="donut-legend-list">
+                                        <div class="donut-leg-item"><i class="fa-solid fa-circle-check text-success fs-5"></i><div><div class="fw-bold text-success" style="font-size:.78rem;">Completed</div><div id="lbDonutComp" class="fw-extrabold text-dark">—</div></div></div>
+                                        <div class="donut-leg-item"><i class="fa-solid fa-circle-xmark text-danger fs-5"></i><div><div class="fw-bold text-danger" style="font-size:.78rem;">Pending</div><div id="lbDonutPend" class="fw-extrabold text-dark">—</div></div></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="box-card h-100">
+                            <div class="box-header-navy lb-header">LOCAL BODY KEY INSIGHTS</div>
+                            <div class="box-body p-3">
+                                <div id="lbInsightsList" class="insights-hd-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-                        <!-- Box 3: Key Insights -->
-                        <div class="col-lg-4">
-                            <div class="box-card">
-                                <div class="box-header-navy">KEY INSIGHTS</div>
-                                <div class="box-body p-3">
-                                    <div id="keyInsightsList" class="insights-hd-list">
-                                        <!-- Populated dynamically matching reference report exactly -->
-                                        <div class="insight-row">
-                                            <span class="insight-icon">🎯</span>
-                                            <span>Narmadapuram and Makhan Nagar have achieved 100% onboarding.</span>
+                </div><!-- /captureLocalBody -->
+
+
+                <!-- ══════════════════════════════════════════
+                     SECTION CAPTURE 3: WARDS
+                     ══════════════════════════════════════════ -->
+                <div class="section-capture" id="captureWards">
+
+                    <!-- Mini header -->
+                    <div class="section-mini-header">
+                        <div class="smh-left">
+                            <div class="smh-district" id="mhDistrict_captureWards"></div>
+                            <div class="smh-section"><i class="fa-solid fa-city me-2"></i>Section 03 · Wards Performance</div>
+                        </div>
+                        <div class="smh-right">
+                            <div class="smh-date" id="mhDate_captureWards"></div>
+                            <div class="smh-badge ward-badge">WARDS</div>
+                        </div>
+                    </div>
+
+                    <div id="sec-wards" class="section-anchor"></div>
+                <div class="section-banner ward-banner mb-3">
+                    <div class="section-banner-icon ward-icon"><i class="fa-solid fa-city"></i></div>
+                    <div class="section-num">03</div>
+                    <div>
+                        <div class="section-banner-title">Wards Performance</div>
+                        <div class="section-banner-sub">Source: Urban Ward dataset — Nagar Panchayat ward-level onboarding</div>
+                    </div>
+                </div>
+
+                <section class="row g-3 mb-3">
+                    <div class="col-6 col-md-3"><div class="kpi-card kpi-card-sm card-blue"><div class="kpi-icon-circle-sm icon-circle-blue"><i class="fa-solid fa-bullseye"></i></div><div class="kpi-content"><div class="kpi-title text-primary">Ward Target</div><div id="wKpiTarget" class="kpi-value-sm text-primary">0</div><div id="wKpiTgtSub" class="kpi-subtext">0 Bodies</div></div></div></div>
+                    <div class="col-6 col-md-3"><div class="kpi-card kpi-card-sm card-green"><div class="kpi-icon-circle-sm icon-circle-green"><i class="fa-solid fa-check"></i></div><div class="kpi-content"><div class="kpi-title text-success">Completed</div><div id="wKpiComp" class="kpi-value-sm text-success">0</div><div id="wKpiCompSub" class="kpi-subtext">0.0%</div></div></div></div>
+                    <div class="col-6 col-md-3"><div class="kpi-card kpi-card-sm card-red"><div class="kpi-icon-circle-sm icon-circle-red"><i class="fa-solid fa-hourglass-half"></i></div><div class="kpi-content"><div class="kpi-title text-danger">Pending</div><div id="wKpiPend" class="kpi-value-sm text-danger">0</div><div id="wKpiPendSub" class="kpi-subtext">0.0%</div></div></div></div>
+                    <div class="col-6 col-md-3"><div class="kpi-card kpi-card-sm card-purple"><div class="kpi-icon-circle-sm icon-circle-purple"><i class="fa-solid fa-chart-pie"></i></div><div class="kpi-content"><div class="kpi-title" style="color:var(--kpi-purple);">Achievement</div><div id="wKpiAch" class="kpi-value-sm" style="color:var(--kpi-purple);">0%</div><div class="kpi-subtext">Ward Progress</div></div></div></div>
+                </section>
+
+                <section class="chart-card mb-3 section-chart-card ward-chart-card">
+                    <div class="chart-header-title">WARDS – TARGET vs ACHIEVEMENT BREAKDOWN</div>
+                    <div class="chart-legends mb-2">
+                        <div class="legend-pill"><span class="legend-box bg-completed"></span> Completed</div>
+                        <div class="legend-pill"><span class="legend-box bg-pending"></span> Pending</div>
+                    </div>
+                    <div class="chart-canvas-wrapper"><canvas id="wardStackedBarChart"></canvas></div>
+                </section>
+
+                <section class="row g-3 mb-5">
+                    <div class="col-lg-4">
+                        <div class="box-card h-100">
+                            <div class="box-header-navy ward-header">WARD PERFORMANCE SUMMARY</div>
+                            <div class="box-body">
+                                <table class="table table-borderless table-sm perf-table mb-0">
+                                    <tbody>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-green"></span><span class="fw-bold">Completed (100%)</span></div></td><td class="text-end fw-bold" id="wPerfCompB">—</td><td class="text-end text-muted fw-bold" id="wPerfCompU">—</td></tr>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-lightgreen"></span><span class="fw-bold">Near (&gt;95%)</span></div></td><td class="text-end fw-bold" id="wPerfNearB">—</td><td class="text-end text-muted fw-bold" id="wPerfNearU">—</td></tr>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-orange"></span><span class="fw-bold">Partial (1–95%)</span></div></td><td class="text-end fw-bold" id="wPerfPartB">—</td><td class="text-end text-muted fw-bold" id="wPerfPartU">—</td></tr>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-red"></span><span class="fw-bold">Not Started (0%)</span></div></td><td class="text-end fw-bold" id="wPerfZeroB">—</td><td class="text-end text-muted fw-bold" id="wPerfZeroU">—</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="box-card h-100">
+                            <div class="box-body p-3">
+                                <div class="donut-flex-container">
+                                    <div class="donut-wrapper">
+                                        <canvas id="wardDonutChart"></canvas>
+                                        <div class="donut-center-label">
+                                            <div class="small text-secondary fw-bold lh-1" style="font-size:.65rem;">Ward<br>Achievement</div>
+                                            <div id="wardDonutCenterPct" class="fs-4 fw-extrabold text-success mt-1">0%</div>
                                         </div>
+                                    </div>
+                                    <div class="donut-legend-list">
+                                        <div class="donut-leg-item"><i class="fa-solid fa-circle-check text-success fs-5"></i><div><div class="fw-bold text-success" style="font-size:.78rem;">Completed</div><div id="wDonutComp" class="fw-extrabold text-dark">—</div></div></div>
+                                        <div class="donut-leg-item"><i class="fa-solid fa-circle-xmark text-danger fs-5"></i><div><div class="fw-bold text-danger" style="font-size:.78rem;">Pending</div><div id="wDonutPend" class="fw-extrabold text-dark">—</div></div></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="box-card h-100">
+                            <div class="box-header-navy ward-header">WARD KEY INSIGHTS</div>
+                            <div class="box-body p-3">
+                                <div id="wardInsightsList" class="insights-hd-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-                    </section>
+                </div><!-- /captureWards -->
 
-                    <!-- DASHBOARD FOOTER -->
-                    <footer class="text-center pt-3 border-top mt-2">
-                        <p class="text-primary fst-italic small fw-semibold mb-0" style="color: #0d6efd !important;">
-                            Note: Data consolidated from Gram Panchayat and Ward onboarding datasets
+
+                <!-- ══════════════════════════════════════════
+                     SECTION CAPTURE 4: GRAM PANCHAYAT
+                     ══════════════════════════════════════════ -->
+                <div class="section-capture" id="captureGP">
+
+                    <!-- Mini header -->
+                    <div class="section-mini-header gp-mini-header">
+                        <div class="smh-left">
+                            <div class="smh-district" id="mhDistrict_captureGP"></div>
+                            <div class="smh-section"><i class="fa-solid fa-building-wheat me-2"></i>Section 04 · Gram Panchayat Performance</div>
+                        </div>
+                        <div class="smh-right">
+                            <div class="smh-date" id="mhDate_captureGP"></div>
+                            <div class="smh-badge gp-badge">GRAM PANCHAYAT</div>
+                        </div>
+                    </div>
+
+                    <div id="sec-gp" class="section-anchor"></div>
+                <div class="section-banner gp-banner mb-3">
+                    <div class="section-banner-icon gp-icon"><i class="fa-solid fa-building-wheat"></i></div>
+                    <div class="section-num">04</div>
+                    <div>
+                        <div class="section-banner-title">Gram Panchayat Performance</div>
+                        <div class="section-banner-sub">Source: Gram Panchayat dataset — Janpad Panchayat &amp; GP bodies</div>
+                    </div>
+                </div>
+
+                <section class="row g-3 mb-3">
+                    <div class="col-6 col-md-3"><div class="kpi-card kpi-card-sm card-blue"><div class="kpi-icon-circle-sm icon-circle-blue"><i class="fa-solid fa-bullseye"></i></div><div class="kpi-content"><div class="kpi-title text-primary">GP Target</div><div id="gpKpiTarget" class="kpi-value-sm text-primary">0</div><div id="gpKpiTgtSub" class="kpi-subtext">0 Bodies</div></div></div></div>
+                    <div class="col-6 col-md-3"><div class="kpi-card kpi-card-sm card-green"><div class="kpi-icon-circle-sm icon-circle-green"><i class="fa-solid fa-check"></i></div><div class="kpi-content"><div class="kpi-title text-success">Completed</div><div id="gpKpiComp" class="kpi-value-sm text-success">0</div><div id="gpKpiCompSub" class="kpi-subtext">0.0%</div></div></div></div>
+                    <div class="col-6 col-md-3"><div class="kpi-card kpi-card-sm card-red"><div class="kpi-icon-circle-sm icon-circle-red"><i class="fa-solid fa-hourglass-half"></i></div><div class="kpi-content"><div class="kpi-title text-danger">Pending</div><div id="gpKpiPend" class="kpi-value-sm text-danger">0</div><div id="gpKpiPendSub" class="kpi-subtext">0.0%</div></div></div></div>
+                    <div class="col-6 col-md-3"><div class="kpi-card kpi-card-sm card-purple"><div class="kpi-icon-circle-sm icon-circle-purple"><i class="fa-solid fa-chart-pie"></i></div><div class="kpi-content"><div class="kpi-title" style="color:var(--kpi-purple);">Achievement</div><div id="gpKpiAch" class="kpi-value-sm" style="color:var(--kpi-purple);">0%</div><div class="kpi-subtext">GP Progress</div></div></div></div>
+                </section>
+
+                <section class="chart-card mb-3 section-chart-card gp-chart-card">
+                    <div class="chart-header-title">GRAM PANCHAYAT – TARGET vs ACHIEVEMENT BREAKDOWN</div>
+                    <div class="chart-legends mb-2">
+                        <div class="legend-pill"><span class="legend-box bg-completed"></span> Completed</div>
+                        <div class="legend-pill"><span class="legend-box bg-pending"></span> Pending</div>
+                    </div>
+                    <div class="chart-canvas-wrapper"><canvas id="gpStackedBarChart"></canvas></div>
+                </section>
+
+                <section class="row g-3 mb-4">
+                    <div class="col-lg-4">
+                        <div class="box-card h-100">
+                            <div class="box-header-navy gp-header">GP PERFORMANCE SUMMARY</div>
+                            <div class="box-body">
+                                <table class="table table-borderless table-sm perf-table mb-0">
+                                    <tbody>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-green"></span><span class="fw-bold">Completed (100%)</span></div></td><td class="text-end fw-bold" id="gpPerfCompB">—</td><td class="text-end text-muted fw-bold" id="gpPerfCompU">—</td></tr>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-lightgreen"></span><span class="fw-bold">Near (&gt;95%)</span></div></td><td class="text-end fw-bold" id="gpPerfNearB">—</td><td class="text-end text-muted fw-bold" id="gpPerfNearU">—</td></tr>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-orange"></span><span class="fw-bold">Partial (1–95%)</span></div></td><td class="text-end fw-bold" id="gpPerfPartB">—</td><td class="text-end text-muted fw-bold" id="gpPerfPartU">—</td></tr>
+                                        <tr><td><div class="d-flex align-items-center gap-2"><span class="status-sq sq-red"></span><span class="fw-bold">Not Started (0%)</span></div></td><td class="text-end fw-bold" id="gpPerfZeroB">—</td><td class="text-end text-muted fw-bold" id="gpPerfZeroU">—</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="box-card h-100">
+                            <div class="box-body p-3">
+                                <div class="donut-flex-container">
+                                    <div class="donut-wrapper">
+                                        <canvas id="gpDonutChart"></canvas>
+                                        <div class="donut-center-label">
+                                            <div class="small text-secondary fw-bold lh-1" style="font-size:.65rem;">GP<br>Achievement</div>
+                                            <div id="gpDonutCenterPct" class="fs-4 fw-extrabold text-success mt-1">0%</div>
+                                        </div>
+                                    </div>
+                                    <div class="donut-legend-list">
+                                        <div class="donut-leg-item"><i class="fa-solid fa-circle-check text-success fs-5"></i><div><div class="fw-bold text-success" style="font-size:.78rem;">Completed</div><div id="gpDonutComp" class="fw-extrabold text-dark">—</div></div></div>
+                                        <div class="donut-leg-item"><i class="fa-solid fa-circle-xmark text-danger fs-5"></i><div><div class="fw-bold text-danger" style="font-size:.78rem;">Pending</div><div id="gpDonutPend" class="fw-extrabold text-dark">—</div></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="box-card h-100">
+                            <div class="box-header-navy gp-header">GP KEY INSIGHTS</div>
+                            <div class="box-body p-3">
+                                <div id="gpInsightsList" class="insights-hd-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                    <!-- FOOTER (inside GP capture for export) -->
+                    <footer class="dashboard-footer text-center">
+                        <p class="text-primary fst-italic small fw-semibold mb-0">
+                            Note: Data sourced from Gram Panchayat, Urban Ward &amp; Local Body onboarding datasets · Narmadapuram District
                         </p>
                     </footer>
 
-                </div>
-            </div>
+                </div><!-- /captureGP -->
 
-        </section>
+            </div><!-- .dashboard-sheet -->
+        </div><!-- #dashboardCaptureTarget -->
 
-    </div>
+    </section><!-- #dashboardSection -->
 
-    <!-- SCRIPTS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</div><!-- .app-wrapper -->
 
-    <script src="excel.js"></script>
-    <script src="charts.js"></script>
-    <script src="dashboard.js"></script>
-    <script src="export.js"></script>
-    <script src="app.js"></script>
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="excel.js"></script>
+<script src="charts.js"></script>
+<script src="dashboard.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
