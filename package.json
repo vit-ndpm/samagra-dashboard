@@ -1,0 +1,62 @@
+{
+  "name": "samagra-dashboard",
+  "version": "1.0.0",
+  "description": "Samagra Dashboard Generator – Executive Windows App for Government Local Body Onboarding",
+  "main": "electron/main.js",
+  "author": "Madhya Pradesh Government Executive Toolkit",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win",
+    "build:portable": "electron-builder --win portable",
+    "build:installer": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "gov.mp.samagra.dashboard",
+    "productName": "Samagra Dashboard Generator",
+    "copyright": "Copyright © 2026 Madhya Pradesh Government",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "index.html",
+      "style.css",
+      "app.js",
+      "charts.js",
+      "dashboard.js",
+      "excel.js",
+      "export.js",
+      "manifest.json",
+      "service-worker.js",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "electron/assets/icon.png",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "electron/assets/icon.png",
+      "uninstallerIcon": "electron/assets/icon.png",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Samagra Dashboard"
+    },
+    "portable": {
+      "artifactName": "SamagraDashboard-Portable-${version}.exe"
+    }
+  }
+}
